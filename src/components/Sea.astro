@@ -131,27 +131,12 @@ const Logo = size === 'home' ? 'h1' : 'div';
     display: none;
   }
 
-  /* 그림 위 유리판의 자리: 새 글(card), 화면 이름(name) */
+  /* 그림 위에 놓이는 홈의 새 글 유리판 */
   .content > :global(.glass) {
     margin-top: auto;
   }
   .content > :global(.card) {
     max-width: 520px;
-  }
-  .content > :global(.name) {
-    --radius: 26px;
-    align-self: flex-start;
-    padding: 17px 24px 18px;
-  }
-  .content > :global(.name h1) {
-    font-size: 27px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-  }
-  .content > :global(.name p) {
-    margin-top: 2px;
-    font-size: 15px;
   }
 
   @media (min-width: 700px) {
@@ -179,9 +164,6 @@ const Logo = size === 'home' ? 'h1' : 'div';
     }
     .content > :global(.card) {
       max-width: min(520px, 46cqw);
-    }
-    .content > :global(.name h1) {
-      font-size: 36px;
     }
   }
 </style>

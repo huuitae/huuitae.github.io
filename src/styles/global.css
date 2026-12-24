@@ -117,7 +117,7 @@ mark {
   }
 }
 
-/* 본문 맨 위에서 그림에 살짝 걸치는 유리판 자리: 글 제목, 소개 */
+/* 본문 맨 위에서 그림에 살짝 걸치는 유리판 자리: 글 목록, 글 제목, 소개 */
 .lead {
   --overlap: 72px; /* 유리판이 그림 위로 올라가는 높이 */
   margin-top: calc(-26px - var(--overlap)); /* 26px은 .sheet의 위쪽 여백 */
@@ -199,7 +199,7 @@ mark {
     inset -1px -1.5px 1px -0.5px var(--edge-light);
 }
 
-/* 제목이 놓이는 유리판: 홈의 새 글, 글 읽기의 제목 */
+/* 제목이 놓이는 유리판: 홈의 새 글과 각 화면의 제목 */
 .card {
   display: block;
   width: 100%;
@@ -222,6 +222,9 @@ mark {
   margin-top: 8px;
   font-size: 15px;
   line-height: 1.5;
+}
+.card .subtitle {
+  margin-top: 2px;
 }
 @media (min-width: 700px) {
   .card {
