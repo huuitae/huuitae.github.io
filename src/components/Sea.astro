@@ -1,5 +1,5 @@
 ---
-// 화면 위쪽 그림 영역. 배경 그림 + 로고 + 밝기 버튼 + 안에 넣은 유리판
+// 화면 위쪽 그림 영역. 배경 그림 + 로고 + 밝기 버튼
 // 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(4:3)로 바꾸세요.
 import { site } from '../../site.config';
 import { href } from '../lib/url';
@@ -22,7 +22,6 @@ const Logo = size === 'home' ? 'h1' : 'div';
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg>
       </Glass>
     </div>
-    <slot />
   </div>
 </header>
 
@@ -131,19 +130,11 @@ const Logo = size === 'home' ? 'h1' : 'div';
     display: none;
   }
 
-  /* 그림 위에 놓이는 홈의 새 글 유리판 */
-  .content > :global(.glass) {
-    margin-top: auto;
-  }
-  .content > :global(.card) {
-    max-width: 520px;
-  }
-
   @media (min-width: 700px) {
     .sea {
       --height: 320px;
       --cat: 0.7;
-      --cat-y: 0.44; /* 고양이의 세로 자리. 소개 유리판이 입을 가리지 않는 높이예요 */
+      --cat-y: 0.44; /* 고양이의 세로 자리. 본문의 유리판이 입을 가리지 않는 높이예요 */
     }
     .content {
       padding: 26px 44px 74px;
@@ -161,9 +152,6 @@ const Logo = size === 'home' ? 'h1' : 'div';
     }
     .logo {
       font-size: 44px;
-    }
-    .content > :global(.card) {
-      max-width: min(520px, 46cqw);
     }
   }
 </style>

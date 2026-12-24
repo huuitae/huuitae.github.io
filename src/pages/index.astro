@@ -12,19 +12,20 @@ const recent = others.slice(0, 5);
 ---
 
 <Base current="home">
-  <Sea size="home">
-    {newest ? (
-      <Glass as="a" class="card" href={postUrl(newest)}>
-        <span>새 글, {newest.data.tag}{newest.data.sample && ', 예시 글'}</span>
-        <h2>{newest.data.title}</h2>
-        <p>{newest.data.description}</p>
-      </Glass>
-    ) : (
-      <Glass class="card"><h2>아직 글이 없어요</h2></Glass>
-    )}
-  </Sea>
+  <Sea size="home" />
   <main class="sheet">
     <div class="inner">
+      <div class="lead">
+        {newest ? (
+          <Glass as="a" class="card" href={postUrl(newest)}>
+            <span>새 글, {newest.data.tag}{newest.data.sample && ', 예시 글'}</span>
+            <h2>{newest.data.title}</h2>
+            <p>{newest.data.description}</p>
+          </Glass>
+        ) : (
+          <Glass class="card"><h2>아직 글이 없어요</h2></Glass>
+        )}
+      </div>
       {recent.length > 0 && <h2>최근 글</h2>}
       <div class="two-columns">{recent.map((post) => <PostRow post={post} />)}</div>
       <a class="more" href={href('posts/')}>글 {posts.length}편 모두 보기</a>
