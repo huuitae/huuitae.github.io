@@ -82,7 +82,6 @@ src/
     glass.ts              계산한 유리를 화면에 그리기
     post-list.ts          검색과 태그
     home.ts               홈의 한 줄 메모와 글 쓴 기록
-    home-scroll.ts        홈에서 스크롤에 따라 유리판 움직이기
     theme.ts, post.ts     다크 모드, 읽은 정도와 코드 복사
   styles/                 색과 공통 모양(global.css), 본문 모양(prose.css)
   assets/                 밝은 바다, 밤바다 그림

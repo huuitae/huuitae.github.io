@@ -10,49 +10,46 @@ import { writingLog } from '../lib/writing-log';
 
 const posts = await getPosts();
 const [newest, ...others] = posts;
-const recent = others.slice(0, 3);
+const recent = others.slice(0, 5);
 const days = countDays(posts);
 const today = new Date().toISOString().slice(0, 10);
 ---
 
 <Base current="home">
-  <div class="stage">
-    <Sea size="home" />
-    <div class="panel">
-      <Glass>
-        <div class="cells">
-          {newest ? (
-            <a class="item" href={postUrl(newest)}>
-              <span class="label">새 글</span>
-              <h2>{newest.data.title}</h2>
-              <p class="summary">{newest.data.description}</p>
-              <p>{postMeta(newest)}</p>
-            </a>
-          ) : (
-            <div class="item"><h2>아직 글이 없어요</h2></div>
-          )}
-          {newest && (
-            <div class="item">
-              <span class="label">글 쓴 기록</span>
-              <div class="log" role="img" aria-label={`글 쓴 날: ${Object.keys(days).slice(0, 10).join(', ')}`} data-log={JSON.stringify(days)} set:html={writingLog(days, today)} />
-            </div>
-          )}
-          {home.memos.length > 0 && (
-            <div class="item">
-              <span class="label">한 줄 메모</span>
-              <p class="line" data-memos={JSON.stringify(home.memos)}>{home.memos[0]}</p>
-            </div>
-          )}
-          {home.now && (
-            <div class="item">
-              <span class="label">요즘 하는 것</span>
-              <p class="line">{home.now}</p>
-            </div>
-          )}
-        </div>
-      </Glass>
-    </div>
-  </div>
+  <Sea size="home">
+    <Glass class="panel">
+      <div class="cells">
+        {newest ? (
+          <a class="item" href={postUrl(newest)}>
+            <span class="label">새 글</span>
+            <h2>{newest.data.title}</h2>
+            <p class="summary">{newest.data.description}</p>
+            <p>{postMeta(newest)}</p>
+          </a>
+        ) : (
+          <div class="item"><h2>아직 글이 없어요</h2></div>
+        )}
+        {newest && (
+          <div class="item">
+            <span class="label">글 쓴 기록</span>
+            <div class="log" role="img" aria-label={`글 쓴 날: ${Object.keys(days).slice(0, 10).join(', ')}`} data-log={JSON.stringify(days)} set:html={writingLog(days, today)} />
+          </div>
+        )}
+        {home.memos.length > 0 && (
+          <div class="item">
+            <span class="label">한 줄 메모</span>
+            <p class="line" data-memos={JSON.stringify(home.memos)}>{home.memos[0]}</p>
+          </div>
+        )}
+        {home.now && (
+          <div class="item">
+            <span class="label">요즘 하는 것</span>
+            <p class="line">{home.now}</p>
+          </div>
+        )}
+      </div>
+    </Glass>
+  </Sea>
   <main class="sheet">
     <div class="inner">
       {recent.length > 0 && <h2>최근 글</h2>}
@@ -64,28 +61,14 @@ const today = new Date().toISOString().slice(0, 10);
 
 <script>
   import { setupHome } from '../scripts/home';
-  import { setupHomeScroll } from '../scripts/home-scroll';
   setupHome();
-  setupHomeScroll();
 </script>
 
 <style>
-  /* 그림과 유리판을 겹쳐 놓아요. 유리판은 아래쪽 가운데에 와요 */
-  .stage {
-    display: grid;
-  }
-  .stage > :global(*) {
-    grid-area: 1 / 1;
-  }
-  .panel {
-    align-self: end;
-    justify-self: center;
-    z-index: 1;
-    width: min(100% - 36px, 560px);
-    margin: 100px 0 98px; /* 아래 메뉴 위에 오도록 */
-  }
+  /* 첫 화면에서는 아래에 숨어 있다가 스크롤하면 그림 위로 올라와요 */
   .sheet {
-    margin-top: 0; /* 흰 바탕은 첫 화면 아래에 숨어 있다가 스크롤하면 올라와요 */
+    margin-top: 0;
+    box-shadow: 0 100px 0 var(--bg); /* 맨 아래 메뉴 뒤로 그림이 비치지 않게 */
   }
 
   /* 칸은 위아래로 놓이고, 화면이 넓으면 마지막 두 칸은 나란히 놓여요 */
@@ -214,7 +197,7 @@ const today = new Date().toISOString().slice(0, 10);
       --gap: 4px;
     }
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 1100px) {
     .cells {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -230,58 +213,6 @@ const today = new Date().toISOString().slice(0, 10);
       grid-column: 2;
       padding-left: 20px;
       border-left: var(--divider);
-    }
-  }
-
-  /*
-   * 넓은 화면: 유리판이 가운데에 있다가 흰 바탕과 함께 올라가고, 끝까지 내리면 왼쪽으로 옮겨 가요.
-   * --lift(올라간 높이), --side(왼쪽으로 갈 거리), data-docked(끝까지 내렸는지)는 scripts/home-scroll.ts가 넣어요.
-   */
-  @media (min-width: 1024px) and (min-height: 640px) and (orientation: landscape) and (scripting: enabled) {
-    .stage {
-      --panel: clamp(430px, 42vw, 540px);
-      height: 100svh;
-    }
-    .panel {
-      position: fixed;
-      bottom: 98px;
-      left: calc(50% - var(--panel) / 2);
-      z-index: 3;
-      width: var(--panel);
-      margin: 0;
-      transform: translateY(var(--lift, 0px));
-      transition: translate 0.7s cubic-bezier(0.3, 1.1, 0.4, 1);
-      will-change: transform, translate;
-    }
-    .sheet {
-      padding-block: 26px 28px;
-      box-shadow: 0 100px 0 var(--bg); /* 맨 아래 메뉴 뒤로 그림이 비치지 않게 */
-    }
-    /* 글 목록은 오른쪽에 있고, 유리판이 왼쪽으로 비켜난 다음 나타나요 */
-    .inner {
-      max-width: 1240px;
-      padding-left: calc(clamp(430px, 42vw, 540px) + 56px);
-      opacity: 0;
-      transition: opacity 0.4s;
-    }
-    .inner .two-columns {
-      grid-template-columns: 1fr;
-    }
-    .inner :global(.row) {
-      padding: 13px 0;
-    }
-    :global([data-docked]) .panel {
-      translate: var(--side, 0px) 0;
-    }
-    :global([data-docked]) .inner,
-    .inner:focus-within {
-      opacity: 1;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .panel,
-    .inner {
-      transition: none;
     }
   }
 </style>
