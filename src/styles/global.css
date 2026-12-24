@@ -15,7 +15,7 @@
   --on-glass: light-dark(#0f2432, #f4f7ff);
   --edge-light: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.55));
   --edge-soft: light-dark(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1));
-  --shadow: light-dark(rgb(16 52 72 / 0.28), rgb(0 0 0 / 0.5));
+  --shadow: light-dark(rgb(16 52 72 / 0.12), rgb(0 0 0 / 0.25)); /* 유리판과 아래 메뉴의 그림자 */
 
   --font: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   --mono: 'JetBrains Mono Variable', Menlo, monospace;
