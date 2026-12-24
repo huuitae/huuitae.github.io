@@ -1,0 +1,209 @@
+---
+// 화면 위쪽 그림 영역. 배경 그림 + 로고 + 밝기 버튼 + 안에 넣은 유리판
+// 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(4:3)로 바꾸세요.
+import { site } from '../../site.config';
+import { href } from '../lib/url';
+import Glass from './Glass.astro';
+
+interface Props {
+  size?: 'home' | 'post' | 'page';
+}
+const { size = 'page' } = Astro.props;
+const Logo = size === 'home' ? 'h1' : 'div';
+---
+
+<header class:list={['sea', `sea-${size}`]}>
+  <div class="sea-picture"></div>
+  <div class="content">
+    <div class="top">
+      <Logo class="logo"><a href={href()}>{site.title}</a></Logo>
+      <Glass as="button" type="button" class="theme-button" data-theme-button aria-label="밝기 바꾸기">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg>
+      </Glass>
+    </div>
+    <slot />
+  </div>
+</header>
+
+<style>
+  .sea {
+    --height: 300px;
+    --zoom: 1.35; /* 그림을 영역보다 얼마나 크게 둘지 */
+    --down: 0.95; /* 휴대폰에서 그림의 어느 높이를 보일지 (1이면 맨 아래) */
+    --cat: 0.5; /* 고양이가 놓일 가로 자리 */
+    container-type: inline-size; /* 아래의 100cqw가 이 영역의 폭이 돼요 */
+    position: relative;
+    overflow: hidden;
+    background: light-dark(#f0895a, #6d3f63);
+  }
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--height);
+    padding: 18px 18px 44px;
+  }
+  .sea-home {
+    --height: 580px;
+    --zoom: 1.15;
+    --down: 1;
+  }
+  .sea-post {
+    --height: 470px;
+  }
+
+  /* 고양이(원본 1200x900의 752, 545)가 늘 보이게 그림 자리를 잡아요 */
+  .sea-picture {
+    --w: max(100cqw, var(--height) * 4 / 3 * var(--zoom));
+    --h: calc(var(--w) * 0.75);
+    position: absolute;
+    left: min(0px, max(100cqw - var(--w), 100cqw * var(--cat) - var(--w) * 0.6267));
+    top: calc((var(--height) - var(--h)) * var(--down));
+    width: var(--w);
+    height: var(--h);
+    background: url('../assets/sea-light.svg') 0 0 / 100% 100% no-repeat;
+  }
+  @media (prefers-color-scheme: dark) {
+    .sea-picture {
+      background-image: url('../assets/sea-dark.svg');
+    }
+  }
+  :global([data-theme='light']) .sea-picture {
+    background-image: url('../assets/sea-light.svg');
+  }
+  :global([data-theme='dark']) .sea-picture {
+    background-image: url('../assets/sea-dark.svg');
+  }
+
+  .top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    color: var(--on-glass);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.6;
+    letter-spacing: -0.045em;
+  }
+  .logo a {
+    text-decoration: none;
+  }
+
+  .theme-button {
+    --radius: 22px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sun {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .sun {
+      display: block;
+    }
+    .moon {
+      display: none;
+    }
+  }
+  :global([data-theme='light']) .moon,
+  :global([data-theme='dark']) .sun {
+    display: block;
+  }
+  :global([data-theme='light']) .sun,
+  :global([data-theme='dark']) .moon {
+    display: none;
+  }
+
+  /* 유리판 두 종류: 새 글과 글 제목(card), 화면 이름(name) */
+  .content > :global(.glass) {
+    margin-top: auto;
+  }
+  .content > :global(.card) {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    padding: 24px 24px 22px;
+    text-decoration: none;
+  }
+  .content > :global(.card span) {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .content > :global(.card :is(h1, h2)) {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+  }
+  .content > :global(.card p) {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .content > :global(.name) {
+    --radius: 26px;
+    align-self: flex-start;
+    padding: 17px 24px 18px;
+  }
+  .content > :global(.name h1) {
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .content > :global(.name p) {
+    margin-top: 2px;
+    font-size: 15px;
+  }
+
+  @media (min-width: 700px) {
+    .sea {
+      --height: 320px;
+      --cat: 0.7;
+    }
+    .content {
+      padding: 26px 44px 74px;
+    }
+    .sea-home {
+      --height: 620px;
+    }
+    .sea-post {
+      --height: 440px;
+    }
+    .sea-picture {
+      top: min(0px, max(var(--height) - var(--h), var(--height) * 0.52 - var(--h) * 0.6056));
+    }
+    .logo {
+      font-size: 44px;
+    }
+    .content > :global(.card) {
+      max-width: min(520px, 46cqw);
+      padding: 28px 30px 26px;
+    }
+    .content > :global(.card :is(h1, h2)) {
+      font-size: 29px;
+    }
+    .content > :global(.name h1) {
+      font-size: 36px;
+    }
+  }
+</style>

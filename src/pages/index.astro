@@ -1,0 +1,47 @@
+---
+import Glass from '../components/Glass.astro';
+import PostRow from '../components/PostRow.astro';
+import Sea from '../components/Sea.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts, postUrl } from '../lib/posts';
+import { href } from '../lib/url';
+
+const posts = await getPosts();
+const [newest, ...others] = posts;
+const recent = others.slice(0, 5);
+---
+
+<Base current="home">
+  <Sea size="home">
+    {newest ? (
+      <Glass as="a" class="card" href={postUrl(newest)}>
+        <span>새 글, {newest.data.tag}{newest.data.sample && ', 예시 글'}</span>
+        <h2>{newest.data.title}</h2>
+        <p>{newest.data.description}</p>
+      </Glass>
+    ) : (
+      <Glass class="card"><h2>아직 글이 없어요</h2></Glass>
+    )}
+  </Sea>
+  <main class="sheet">
+    <div class="inner">
+      {recent.length > 0 && <h2>최근 글</h2>}
+      <div class="two-columns">{recent.map((post) => <PostRow post={post} />)}</div>
+      <a class="more" href={href('posts/')}>글 {posts.length}편 모두 보기</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .more {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    margin-top: 22px;
+    border-radius: 26px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

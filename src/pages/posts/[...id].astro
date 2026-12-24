@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import Glass from '../../components/Glass.astro';
+import Sea from '../../components/Sea.astro';
+import Toc from '../../components/Toc.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts, postMeta, postUrl, type Post } from '../../lib/posts';
+import '../../styles/prose.css';
+
+// 글마다 주소를 하나씩 만들어요. 목록은 새 글이 먼저라 앞쪽이 다음 글이에요.
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.description} current="posts" progress>
+  <Sea size="post">
+    <Glass class="card">
+      <span>{postMeta(post)}</span>
+      <h1>{post.data.title}</h1>
+    </Glass>
+  </Sea>
+  <main class="sheet post-body">
+    <Toc headings={headings} />
+    <article class="prose">
+      <Content />
+      {post.data.sample && <p class="note">블로그 모습을 보여주려고 넣은 예시 글이에요.</p>}
+    </article>
+    {(newer || older) && (
+      <nav class="near" aria-label="앞뒤 글">
+        {newer && <a class="row" href={postUrl(newer)}><small>다음 글</small><b>{newer.data.title}</b></a>}
+        {older && <a class="row" href={postUrl(older)}><small>이전 글</small><b>{older.data.title}</b></a>}
+      </nav>
+    )}
+  </main>
+</Base>
+
+<script>
+  import { setupPost } from '../../scripts/post';
+  setupPost();
+</script>
+
+<style>
+  .near {
+    max-width: 680px;
+    margin: 30px auto 0;
+    border-top: 1px solid var(--line);
+  }
+  .near small {
+    margin: 0 0 4px;
+  }
+  @media (min-width: 980px) {
+    .post-body {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 680px);
+      grid-template-rows: auto 1fr;
+      gap: 0 60px;
+      justify-content: center;
+    }
+    .prose,
+    .near {
+      grid-column: 2;
+      width: 100%;
+      margin-inline: 0;
+    }
+    .near {
+      align-self: start;
+    }
+  }
+</style>

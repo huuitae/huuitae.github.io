@@ -1,0 +1,101 @@
+/**
+ * 그림 영역(Sea.astro) 위의 유리판(.glass)에 굴절된 배경을 그려 넣어요.
+ * 크기나 밝기가 바뀔 때만 다시 그리고, 스크롤할 때는 아무 계산도 하지 않아요.
+ * 그리지 못하면 global.css의 흐린 유리(backdrop-filter)가 그대로 보여요.
+ */
+import seaLight from '../assets/sea-light.svg?url';
+import seaDark from '../assets/sea-dark.svg?url';
+import { glassLook, refract, soften } from './refract';
+import { isDark } from './theme';
+
+const MAX_PIXELS = 3_000_000; // 큰 화면에서 계산이 길어지지 않게 하는 한도
+const images = new Map<string, Promise<HTMLImageElement>>();
+
+function loadImage(src: string) {
+  let image = images.get(src);
+  if (!image) {
+    image = new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = src;
+    });
+    images.set(src, image);
+  }
+  return image;
+}
+
+const latest = new WeakMap<Element, symbol>();
+
+async function draw(sea: HTMLElement) {
+  const turn = Symbol();
+  latest.set(sea, turn);
+  const dark = isDark();
+  const image = await loadImage(dark ? seaDark : seaLight);
+  if (latest.get(sea) !== turn) return; // 기다리는 동안 다시 그리기 시작했으면 그만둬요
+
+  const picture = sea.querySelector('.sea-picture');
+  const area = sea.getBoundingClientRect();
+  if (!picture || !area.width || !area.height) return;
+  const at = picture.getBoundingClientRect(); // 배경 그림의 크기와 자리는 CSS가 정해요
+
+  let ratio = Math.min(2, devicePixelRatio || 1);
+  if (area.width * area.height * ratio * ratio > MAX_PIXELS) ratio = Math.sqrt(MAX_PIXELS / area.width / area.height);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(area.width * ratio);
+  canvas.height = Math.round(area.height * ratio);
+  const context = canvas.getContext('2d', { willReadFrequently: true })!;
+  context.drawImage(
+    image,
+    (at.left - area.left) * ratio,
+    (at.top - area.top) * ratio,
+    at.width * ratio,
+    at.height * ratio,
+  );
+  // 1.7이 "보통" 블러예요. 0.85면 약하게, 2.9면 강하게 흐려져요.
+  const soft = soften(context.getImageData(0, 0, canvas.width, canvas.height), 4, Math.max(1, Math.round(1.7 * ratio)));
+
+  for (const glass of sea.querySelectorAll<HTMLElement>('.glass')) {
+    const box = glass.getBoundingClientRect();
+    const pane = {
+      x: Math.round((box.left - area.left) * ratio),
+      y: Math.round((box.top - area.top) * ratio),
+      width: Math.max(1, Math.round(box.width * ratio)),
+      height: Math.max(1, Math.round(box.height * ratio)),
+      radius: parseFloat(getComputedStyle(glass).borderTopLeftRadius) * ratio,
+    };
+    const pixels = refract(soft, pane, glassLook(dark, box.height < 60, ratio));
+
+    let layer = glass.querySelector<HTMLCanvasElement>(':scope > canvas');
+    if (!layer) {
+      layer = document.createElement('canvas');
+      layer.setAttribute('aria-hidden', 'true');
+      glass.prepend(layer);
+    }
+    layer.width = pane.width;
+    layer.height = pane.height;
+    layer.getContext('2d')!.putImageData(new ImageData(pixels, pane.width, pane.height), 0, 0);
+    glass.dataset.drawn = '';
+  }
+}
+
+export function setupGlass(root: ParentNode = document) {
+  const sea = root.querySelector<HTMLElement>('.sea');
+  if (!sea) return;
+
+  let frame = 0;
+  const redraw = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      draw(sea).catch(() => {
+        for (const glass of sea.querySelectorAll<HTMLElement>('.glass')) delete glass.dataset.drawn;
+      });
+    });
+  };
+  // 화면 폭이 바뀌거나 글꼴이 늦게 와서 유리판 크기가 달라질 때 (처음 한 번도 여기서 그려요)
+  const watcher = new ResizeObserver(redraw);
+  watcher.observe(sea);
+  sea.querySelectorAll('.glass').forEach((glass) => watcher.observe(glass));
+  document.addEventListener('themechange', redraw);
+}

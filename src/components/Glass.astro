@@ -1,0 +1,12 @@
+---
+// 유리판. Sea 안에 두면 뒤 그림이 휘어 보여요.
+// 예) <Glass class="card">내용</Glass>  <Glass as="a" href="/posts/">내용</Glass>
+interface Props {
+  as?: 'div' | 'a' | 'button';
+  class?: string;
+  [attribute: string]: unknown;
+}
+const { as: Tag = 'div', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['glass', className]} {...rest}><slot /></Tag>

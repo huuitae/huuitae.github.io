@@ -1,0 +1,20 @@
+---
+import Glass from '../components/Glass.astro';
+import Sea from '../components/Sea.astro';
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base title="없는 화면">
+  <Sea>
+    <Glass class="name">
+      <h1>없는 화면이에요</h1>
+      <p>주소가 바뀌었거나 지워진 글이에요</p>
+    </Glass>
+  </Sea>
+  <main class="sheet">
+    <div class="inner">
+      <a class="row" href={href('posts/')}><b>글 목록에서 찾아보기</b></a>
+    </div>
+  </main>
+</Base>

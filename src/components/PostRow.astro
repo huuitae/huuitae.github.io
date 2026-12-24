@@ -1,0 +1,14 @@
+---
+import { postMeta, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+
+<a class="row" href={postUrl(post)} data-id={post.id} data-row-tag={post.data.tag}>
+  <b>{post.data.title}</b>
+  <span>{post.data.description}</span>
+  <small>{postMeta(post)}</small>
+</a>

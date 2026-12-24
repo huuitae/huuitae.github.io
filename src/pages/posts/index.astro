@@ -1,0 +1,113 @@
+---
+import Glass from '../../components/Glass.astro';
+import PostRow from '../../components/PostRow.astro';
+import Sea from '../../components/Sea.astro';
+import Base from '../../layouts/Base.astro';
+import { countTags, getPosts } from '../../lib/posts';
+import { href } from '../../lib/url';
+
+const posts = await getPosts();
+const tags = countTags(posts);
+---
+
+<Base title="글" current="posts">
+  <Sea>
+    <Glass class="name">
+      <h1>글</h1>
+      <p>모두 {posts.length}편</p>
+    </Glass>
+  </Sea>
+  <main class="sheet">
+    <div class="inner">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input type="search" aria-label="글 검색" placeholder="제목이나 내용으로 찾기" data-search={href('search.json')} />
+      </label>
+      <div class="tags" role="group" aria-label="태그">
+        <button type="button" data-tag="" aria-pressed="true">전체 {posts.length}</button>
+        {tags.map(([tag, count]) => (
+          <button type="button" data-tag={tag} aria-pressed="false">{tag} {count}</button>
+        ))}
+      </div>
+      <div class="two-columns" data-post-list>{posts.map((post) => <PostRow post={post} />)}</div>
+      <div role="status"><p class="empty" data-empty hidden>찾는 글이 없어요. 다른 낱말이나 전체 태그로 찾아보세요.</p></div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { setupPostList } from '../../scripts/post-list';
+  setupPostList();
+</script>
+
+<style>
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 18px;
+    border-radius: 25px;
+    background: var(--soft);
+  }
+  .search:focus-within {
+    outline: 3px solid #2f7bff;
+    outline-offset: 2px;
+  }
+  .search svg {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .search input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font-size: 16px; /* 16px보다 작으면 아이폰이 화면을 확대해요 */
+  }
+  .search input::placeholder {
+    color: var(--sub);
+    opacity: 1;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin: 14px -20px 6px;
+    padding: 2px 20px;
+  }
+  .tags button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    color: var(--sub);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .tags button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .empty {
+    padding: 36px 0;
+    color: var(--sub);
+  }
+  @media (min-width: 700px) {
+    .tags {
+      margin-inline: 0;
+      padding-inline: 2px;
+    }
+  }
+</style>

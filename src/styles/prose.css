@@ -1,0 +1,122 @@
+/* 마크다운 본문 */
+.prose {
+  max-width: 680px;
+  margin: auto;
+  font-size: 17px;
+  line-height: 1.82;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h2 {
+  margin: 2.1em 0 0.6em;
+  font-size: 23px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.prose h3 {
+  margin: 1.8em 0 0.5em;
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.prose p {
+  margin: 0 0 1.15em;
+}
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 1.15em;
+  padding-inline-start: 1.4em;
+}
+.prose li {
+  margin: 0.3em 0;
+}
+.prose blockquote {
+  margin: 1.6em 0;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--soft);
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.6em 0;
+  border-radius: 18px;
+}
+.prose hr {
+  margin: 2.4em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.6em 0;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.prose th,
+.prose td {
+  padding: 10px 18px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+.prose :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--soft);
+  font: 600 0.88em var(--mono);
+}
+.prose .note {
+  color: var(--sub);
+  font-size: 14px;
+}
+
+/* 코드 상자 (구조는 lib/code-block.ts) */
+.code {
+  overflow: hidden;
+  margin: 1.6em 0;
+  border-radius: 18px;
+  background: var(--code-bg);
+  color: #e9ebf5;
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 2px 6px 2px 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  color: #b4b9cc;
+  font-size: 14px;
+}
+.code-head button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: #e9ebf5;
+  font-size: 14px;
+  font-weight: 600;
+}
+.code pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 16px 18px;
+  background: none !important; /* Shiki가 넣는 바탕색 대신 .code 바탕을 써요 */
+  font: 14px/1.75 var(--mono);
+  tab-size: 2;
+}
+.code pre code {
+  font: inherit;
+}

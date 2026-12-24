@@ -1,0 +1,37 @@
+---
+// 내용은 site.config.ts의 about에서 바꿔요.
+import { about } from '../../site.config';
+import Glass from '../components/Glass.astro';
+import Sea from '../components/Sea.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="소개" description={about.intro} current="about">
+  <Sea>
+    <Glass class="name">
+      <h1>소개</h1>
+      <p>{about.subtitle}</p>
+    </Glass>
+  </Sea>
+  <main class="sheet">
+    <div class="inner">
+      <p class="intro">{about.intro}</p>
+      <h2>함께 만든 프로젝트</h2>
+      {about.projects.map(({ name, note, url }) => (
+        <a class="row" href={url} target="_blank" rel="noopener"><b>{name}</b><span>{note}</span></a>
+      ))}
+      <h2>다른 곳</h2>
+      {about.links.map(({ name, note, url }) => (
+        <a class="row" href={url} target="_blank" rel="noopener"><b>{name}</b><span>{note}</span></a>
+      ))}
+    </div>
+  </main>
+</Base>
+
+<style>
+  .intro {
+    max-width: 38em;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+</style>

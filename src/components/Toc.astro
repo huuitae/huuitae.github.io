@@ -1,0 +1,42 @@
+---
+// 글의 ## 제목으로 만드는 목차. 넓은 화면에서는 왼쪽에 붙어 따라와요.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+const items = Astro.props.headings.filter(({ depth }) => depth === 2);
+---
+
+{items.length > 0 && (
+  <nav class="toc" aria-label="목차">
+    <b>목차</b>
+    {items.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+  </nav>
+)}
+
+<style>
+  .toc {
+    margin-bottom: 26px;
+    padding: 12px 18px 10px;
+    border-radius: 18px;
+    background: var(--soft);
+    font-size: 15px;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    color: var(--sub);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  @media (min-width: 980px) {
+    .toc {
+      position: sticky;
+      top: 20px;
+      grid-row: 1 / 3;
+      align-self: start;
+    }
+  }
+</style>
