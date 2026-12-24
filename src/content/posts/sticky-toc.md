@@ -4,6 +4,7 @@ description: position sticky가 멈추지 않을 때 확인할 것
 date: 2026-12-20
 tag: HTML&CSS
 sample: true
+draft: true
 ---
 
 넓은 화면에서 이 블로그의 목차는 스크롤을 따라와요. 자바스크립트 없이 `position: sticky` 한 줄로 만든 거예요.

@@ -30,6 +30,7 @@ export function setupHomeScroll(root: ParentNode = document) {
 
   let rise = 1; // 흰 바탕이 멈출 때까지 스크롤하는 거리
   let slide = 1; // 그 뒤로 유리판이 왼쪽으로 가는 동안 스크롤하는 거리
+  let settle = 0; // 제목이 두 줄이라 작은 유리판이 높을 때 처음부터 그림을 올려 둘 높이
   let shift = 0; // 그림이 올라가는 높이
   let small = { width: 0, height: 0, top: 0 }; // 처음의 작은 유리판
   let full = { width: 0, height: 0, top: 0, left: 0 }; // 다 커져서 왼쪽에 놓인 유리판
@@ -48,6 +49,7 @@ export function setupHomeScroll(root: ParentNode = document) {
       const second = cells!.children[1];
       const first = second ? second.getBoundingClientRect().top - top + 6 : height;
       small = { width: SMALL, height: first, top: innerHeight - BOTTOM - first };
+      settle = Math.min(0, 140 - first); // 그림의 처음 자리(Sea.astro)는 유리판 높이 140px에 맞춰져 있어요
       full = { width, height, top: Math.max(TOP, hold - height / 2), left: inner!.getBoundingClientRect().left };
 
       // 고양이 턱(원본 폭 1200에서 세로 634)이 멈춘 흰 바탕 바로 위에 오게 올려요.
@@ -55,7 +57,7 @@ export function setupHomeScroll(root: ParentNode = document) {
       const unit = picture!.offsetWidth / 1200;
       const chin = hold - 12 - (picture!.offsetTop + 634 * unit);
       const hat = 8 - (picture!.offsetTop + 377 * unit);
-      shift = Math.min(0, between(chin, hat, chin + 24 * unit));
+      shift = Math.min(settle, between(chin, hat, chin + 24 * unit));
     }
     update();
   }
@@ -75,7 +77,7 @@ export function setupHomeScroll(root: ParentNode = document) {
     panel!.style.setProperty('--more', `${ease(up, 0.4, 0.9)}`);
     panel!.style.transform = `translate(${x}px, ${y}px)`;
 
-    picture!.style.transform = `translateY(${shift * up}px)`;
+    picture!.style.transform = `translateY(${mix(settle, shift, up)}px)`;
     inner!.style.setProperty('--show', `${ease(left, 0.5, 0.95)}`);
     sheet!.toggleAttribute('data-docked', left > 0.7);
     document.dispatchEvent(new Event('glassmove'));

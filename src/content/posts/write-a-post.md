@@ -4,6 +4,7 @@ description: 마크다운 파일 하나로 글을 올리는 순서
 date: 2026-12-23
 tag: 블로그
 sample: true
+draft: true
 ---
 
 `src/content/posts` 폴더에 마크다운 파일을 하나 넣으면 글이 돼요. 목록, 태그, 검색, 목차는 자동으로 채워져요.
