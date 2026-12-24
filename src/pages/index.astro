@@ -34,7 +34,7 @@ const today = new Date().toISOString().slice(0, 10);
           {newest && (
             <div class="item">
               <span class="label">글 쓴 기록</span>
-              <div class="log" role="img" aria-label={`글 쓴 날: ${Object.keys(days).slice(0, 10).join(', ')}`} data-log={JSON.stringify(days)} set:html={writingLog(days, today)} />
+              <div class="log" role="group" tabindex="0" aria-label={`글 쓴 날: ${Object.keys(days).slice(0, 10).join(', ')}`} data-log={JSON.stringify(days)} set:html={writingLog(days, today)} />
             </div>
           )}
           {home.memos.length > 0 && (
@@ -137,25 +137,36 @@ const today = new Date().toISOString().slice(0, 10);
     text-underline-offset: 4px;
   }
 
-  /* 글 쓴 기록: 최근 주가 오른쪽 끝에 오고, 폭에 안 들어가는 옛날 주는 다음 줄로 밀려 가려져요 */
+  /* 글 쓴 기록: 최근 6개월(26주)이 폭에 꼭 맞게 보이고, 옆으로 넘기면 1년 전까지 나와요.
+     거꾸로 놓아서(row-reverse) 처음에 오른쪽 끝, 이번 주부터 보여요. */
   .log {
-    --cell: 10px;
     --gap: 3px;
-    --month: 18px;
+    container-type: inline-size;
     display: flex;
-    flex-flow: row-reverse wrap;
-    justify-content: space-between;
-    column-gap: var(--gap);
-    height: calc(var(--month) + var(--cell) * 7 + var(--gap) * 6);
-    overflow: hidden;
+    flex-direction: row-reverse;
+    gap: var(--gap);
+    padding-bottom: 8px; /* 스크롤 막대가 칸을 가리지 않게 */
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+    cursor: grab;
+    user-select: none;
+  }
+  .log[data-drag] {
+    scroll-snap-type: none;
+    cursor: grabbing;
   }
   .log :global(span) {
+    --cell: calc((100cqw + var(--gap)) / 26 - var(--gap));
     position: relative;
     display: grid;
+    flex: none;
     gap: var(--gap);
     width: var(--cell);
-    height: 100%;
-    padding-top: var(--month);
+    padding-top: 18px;
+    scroll-snap-align: end;
   }
   .log :global(b) {
     position: absolute;
@@ -215,7 +226,6 @@ const today = new Date().toISOString().slice(0, 10);
       font-size: 17px;
     }
     .log {
-      --cell: 12px;
       --gap: 4px;
     }
   }

@@ -3,7 +3,7 @@
  * 빌드할 때 한 번 그리고, 브라우저에서 오늘 날짜에 맞춰 다시 그려요(scripts/home.ts).
  */
 const DAY = 86_400_000;
-const WEEKS = 53; // 화면에는 폭에 들어가는 만큼만 최근 것부터 보여요
+const WEEKS = 53; // 1년. 화면에는 최근 26주가 보이고, 옆으로 넘기면 나머지가 나와요
 
 /** days: 글을 쓴 날마다 글 수 { '2026-12-24': 1 }, today: 'YYYY-MM-DD' */
 export function writingLog(days: Record<string, number>, today: string): string {
