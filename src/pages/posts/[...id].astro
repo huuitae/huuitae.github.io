@@ -29,7 +29,7 @@ const { Content, headings } = await render(post);
   <Sea size="post" />
   <main class="sheet post-body">
     {/* 본문 맨 위에 놓이고, 윗부분만 그림에 걸쳐서 유리로 비쳐 보여요 */}
-    <div class="title">
+    <div class="lead title">
       <Glass class="card">
         <span>{postMeta(post)}</span>
         <h1>{post.data.title}</h1>
@@ -56,15 +56,8 @@ const { Content, headings } = await render(post);
 
 <style>
   .title {
-    --overlap: 72px; /* 유리판이 그림 위로 올라가는 높이 */
     max-width: 680px;
-    margin: calc(-26px - var(--overlap)) auto 28px; /* 26px은 .sheet의 위쪽 여백 */
-  }
-  @media (min-width: 700px) {
-    .title {
-      margin-top: calc(-36px - var(--overlap));
-      margin-bottom: 36px;
-    }
+    margin-inline: auto;
   }
   .near {
     max-width: 680px;

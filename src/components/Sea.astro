@@ -158,18 +158,21 @@ const Logo = size === 'home' ? 'h1' : 'div';
     .sea {
       --height: 320px;
       --cat: 0.7;
+      --cat-y: 0.44; /* 고양이의 세로 자리. 소개 유리판이 입을 가리지 않는 높이예요 */
     }
     .content {
       padding: 26px 44px 74px;
     }
     .sea-home {
       --height: 620px;
+      --cat-y: 0.52;
     }
     .sea-post {
       --height: 440px;
+      --cat-y: 0.52;
     }
     .sea-picture {
-      top: min(0px, max(var(--height) - var(--h), var(--height) * 0.52 - var(--h) * 0.6056));
+      top: min(0px, max(var(--height) - var(--h), var(--height) * var(--cat-y) - var(--h) * 0.6056));
     }
     .logo {
       font-size: 44px;

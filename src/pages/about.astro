@@ -7,15 +7,16 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="소개" description={about.intro} current="about">
-  <Sea>
-    <Glass class="name">
-      <h1>소개</h1>
-      <p>{about.subtitle}</p>
-    </Glass>
-  </Sea>
+  <Sea />
   <main class="sheet">
     <div class="inner">
-      <p class="intro">{about.intro}</p>
+      <div class="lead">
+        <Glass class="card">
+          <h1>소개</h1>
+          <p class="subtitle">{about.subtitle}</p>
+          <p class="intro">{about.intro}</p>
+        </Glass>
+      </div>
       <h2>함께 만든 프로젝트</h2>
       {about.projects.map(({ name, note, url }) => (
         <a class="row" href={url} target="_blank" rel="noopener"><b>{name}</b><span>{note}</span></a>
@@ -29,8 +30,12 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
+  .subtitle {
+    margin-top: 2px;
+  }
   .intro {
     max-width: 38em;
+    margin-top: 16px;
     font-size: 17px;
     line-height: 1.75;
   }
