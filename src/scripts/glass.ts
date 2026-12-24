@@ -9,7 +9,8 @@ import seaDark from '../assets/sea-dark.svg?url';
 import { glassLook, refract, soften } from './refract';
 import { isDark } from './theme';
 
-const MAX_PIXELS = 3_000_000; // 큰 화면에서 계산이 길어지지 않게 하는 한도
+const AROUND = 40;
+const MAX_PIXELS = 3_000_000; // 유리판이 아주 클 때 계산이 길어지지 않게 하는 한도
 const images = new Map<string, Promise<HTMLImageElement>>();
 
 function loadImage(src: string) {
@@ -40,41 +41,44 @@ async function draw(sea: HTMLElement, sheet: HTMLElement | null, panes: HTMLElem
   if (!picture || !area.width || !area.height) return;
   const at = picture.getBoundingClientRect(); // 배경 그림의 크기와 자리는 CSS가 정해요
 
-  // 가장 아래 유리판까지 담아요. 40px은 가장자리에서 휘어 들어오는 만큼의 여유예요.
-  const bottom = Math.max(area.bottom, ...panes.map((glass) => glass.getBoundingClientRect().bottom + 40));
-  const height = bottom - area.top;
-
-  let ratio = Math.min(2, devicePixelRatio || 1);
-  if (area.width * height * ratio * ratio > MAX_PIXELS) ratio = Math.sqrt(MAX_PIXELS / area.width / height);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(area.width * ratio);
-  canvas.height = Math.round(height * ratio);
-  const context = canvas.getContext('2d', { willReadFrequently: true })!;
-  context.drawImage(
-    image,
-    (at.left - area.left) * ratio,
-    (at.top - area.top) * ratio,
-    at.width * ratio,
-    at.height * ratio,
-  );
-  if (sheet) {
-    const top = (sheet.getBoundingClientRect().top - area.top) * ratio;
-    const style = getComputedStyle(sheet);
-    const corner = parseFloat(style.borderTopLeftRadius) * ratio;
-    context.fillStyle = style.backgroundColor;
-    context.beginPath();
-    context.roundRect(0, top, canvas.width, canvas.height - top + corner, corner);
-    context.fill();
-  }
-  // 1.7이 "보통" 블러예요. 0.85면 약하게, 2.9면 강하게 흐려져요.
-  const soft = soften(context.getImageData(0, 0, canvas.width, canvas.height), 4, Math.max(1, Math.round(1.7 * ratio)));
+  const cover = sheet?.getBoundingClientRect();
+  const coverStyle = sheet && getComputedStyle(sheet);
 
   for (const glass of panes) {
+    // 유리판과 그 둘레만 그려요. 둘레는 가장자리에서 흐려지고 휘어 들어오는 만큼의 여유예요.
     const box = glass.getBoundingClientRect();
+    const left = Math.max(area.left, box.left - AROUND);
+    const top = Math.max(area.top, box.top - AROUND);
+    const width = Math.min(area.right, box.right + AROUND) - left;
+    const height = box.bottom + AROUND - top;
+
+    let ratio = Math.min(2, devicePixelRatio || 1);
+    if (width * height * ratio * ratio > MAX_PIXELS) ratio = Math.sqrt(MAX_PIXELS / width / height);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    const context = canvas.getContext('2d', { willReadFrequently: true })!;
+    context.drawImage(
+      image,
+      (at.left - left) * ratio,
+      (at.top - top) * ratio,
+      at.width * ratio,
+      at.height * ratio,
+    );
+    if (cover && coverStyle && cover.top < top + height) {
+      const corner = parseFloat(coverStyle.borderTopLeftRadius) * ratio;
+      const y = (cover.top - top) * ratio;
+      context.fillStyle = coverStyle.backgroundColor;
+      context.beginPath();
+      context.roundRect((area.left - left) * ratio, y, area.width * ratio, canvas.height - y + corner, corner);
+      context.fill();
+    }
+    // 1.7이 "보통" 블러예요. 0.85면 약하게, 2.9면 강하게 흐려져요.
+    const soft = soften(context.getImageData(0, 0, canvas.width, canvas.height), 4, Math.max(1, Math.round(1.7 * ratio)));
     const pane = {
-      x: Math.round((box.left - area.left) * ratio),
-      y: Math.round((box.top - area.top) * ratio),
+      x: Math.round((box.left - left) * ratio),
+      y: Math.round((box.top - top) * ratio),
       width: Math.max(1, Math.round(box.width * ratio)),
       height: Math.max(1, Math.round(box.height * ratio)),
       radius: parseFloat(getComputedStyle(glass).borderTopLeftRadius) * ratio,

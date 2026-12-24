@@ -1,6 +1,6 @@
 ---
-// 화면 위쪽 그림 영역. 배경 그림 + 로고 + 밝기 버튼
-// 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(4:3)로 바꾸세요.
+// 화면 위쪽 그림 영역. 배경 그림 + 로고 + 밝기 버튼 (홈은 유리판도 안에 놓아요)
+// 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(1200x1350)로 바꾸세요. 위쪽 1200x900에 장면이 있고, 그 아래는 바닥이 이어져요.
 import { site } from '../../site.config';
 import { href } from '../lib/url';
 import Glass from './Glass.astro';
@@ -22,6 +22,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg>
       </Glass>
     </div>
+    <slot />
   </div>
 </header>
 
@@ -43,10 +44,19 @@ const Logo = size === 'home' ? 'h1' : 'div';
     min-height: var(--height);
     padding: 18px 18px 44px;
   }
+  /* 홈은 그림이 첫 화면을 가득 채우고, 글 목록은 스크롤하면 나와요 */
   .sea-home {
-    --height: 580px;
-    --zoom: 1.15;
-    --down: 1;
+    --height: max(600px, 100svh);
+    --zoom: 0.95;
+    --below: 300px; /* 고양이 아래로 비워 둘 높이. 클수록 고양이가 올라가요 */
+  }
+  .sea-home .content {
+    padding-bottom: 98px; /* 유리판이 아래 메뉴 위에 오도록 */
+  }
+  .content > :global(.glass) {
+    width: 100%;
+    max-width: 980px;
+    margin: auto auto 0;
   }
   .sea-post {
     --height: 470px;
@@ -60,8 +70,12 @@ const Logo = size === 'home' ? 'h1' : 'div';
     left: min(0px, max(100cqw - var(--w), 100cqw * var(--cat) - var(--w) * 0.6267));
     top: calc((var(--height) - var(--h)) * var(--down));
     width: var(--w);
-    height: var(--h);
+    height: calc(var(--w) * 1.125);
     background: url('../assets/sea-light.svg') 0 0 / 100% 100% no-repeat;
+  }
+  .sea-home .sea-picture {
+    --w: max(100cqw, min(var(--height) * 4 / 3 * var(--zoom), 260cqw));
+    top: min(0px, (var(--height) - var(--below)) / 2 - var(--h) * 0.62);
   }
   @media (prefers-color-scheme: dark) {
     .sea-picture {
@@ -140,8 +154,9 @@ const Logo = size === 'home' ? 'h1' : 'div';
       padding: 26px 44px 74px;
     }
     .sea-home {
-      --height: 620px;
-      --cat-y: 0.52;
+      --height: max(620px, 100svh);
+      --zoom: 1;
+      --below: 150px;
     }
     .sea-post {
       --height: 440px;

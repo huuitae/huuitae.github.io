@@ -56,7 +56,8 @@ tag: React
    지금은 첫 번째로 되어 있어요. 여기만 바꾸면 메뉴, 그림, 검색 주소가 모두 따라가요. 두 번째로 바꾸면 내 컴퓨터에서도 `http://localhost:4321/blog/`로 열려요.
 
 2. **소개 글:** `site.config.ts`의 `about`. 지금 문장은 예시예요. 프로젝트 이름과 설명도 확인해 주세요.
-3. **예시 글:** `src/content/posts/`의 네 편은 예시예요. 지우거나 고쳐서 쓰세요. `debounce-input.mdx`를 지우면 `src/components/DebounceDemo.astro`와 `src/scripts/debounce-demo.ts`도 지워도 돼요.
+3. **홈 유리판:** `site.config.ts`의 `home`. `now`는 요즘 하는 것 한 줄, `memos`는 날마다 하나씩 돌아가며 나오는 한 줄 메모예요. 지금 내용은 예시예요.
+4. **예시 글:** `src/content/posts/`의 네 편은 예시예요. 지우거나 고쳐서 쓰세요. `debounce-input.mdx`를 지우면 `src/components/DebounceDemo.astro`와 `src/scripts/debounce-demo.ts`도 지워도 돼요.
 
 ## GitHub Pages에 올리기
 
@@ -69,7 +70,7 @@ tag: React
 ## 폴더 구조
 
 ```
-site.config.ts            블로그 이름, 주소, 소개 내용
+site.config.ts            블로그 이름, 주소, 홈 유리판과 소개 내용
 src/
   content/posts/          글 (.md, .mdx)
   content.config.ts       글 설정값의 형식
@@ -80,6 +81,7 @@ src/
     refract.ts            유리 굴절 계산
     glass.ts              계산한 유리를 화면에 그리기
     post-list.ts          검색과 태그
+    memo.ts               홈의 한 줄 메모 바꾸기
     theme.ts, post.ts     다크 모드, 읽은 정도와 코드 복사
   styles/                 색과 공통 모양(global.css), 본문 모양(prose.css)
   assets/                 밝은 바다, 밤바다 그림
