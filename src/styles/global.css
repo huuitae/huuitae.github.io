@@ -15,6 +15,7 @@
   --on-glass: light-dark(#0f2432, #f4f7ff);
   --edge-light: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.55));
   --edge-soft: light-dark(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1));
+  --shadow: light-dark(rgb(16 52 72 / 0.05), rgb(0 0 0 / 0.12)); /* 유리판과 아래 메뉴의 그림자 */
 
   --font: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   --mono: 'JetBrains Mono Variable', Menlo, monospace;
@@ -168,6 +169,9 @@ mark {
   color: var(--on-glass);
   -webkit-backdrop-filter: blur(7px) saturate(1.25);
   backdrop-filter: blur(7px) saturate(1.25);
+  box-shadow:
+    0 14px 34px var(--shadow),
+    0 2px 6px var(--shadow);
 }
 .glass[data-drawn] {
   background: none;
