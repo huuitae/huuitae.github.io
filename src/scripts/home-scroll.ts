@@ -5,7 +5,7 @@
  *  3) 흰 바탕이 다 올라와 멈춘 뒤: 유리판이 조금 더 올라가다가 왼쪽으로 옮겨 가고, 오른쪽에 글 목록이 나타나요.
  * 흰 바탕은 CSS(position: sticky)로 올라오고 멈춰요. 여기서는 멈출 자리와 나머지가 움직일 거리를 계산해요.
  */
-const WIDE = '(min-width: 1024px) and (min-height: 640px) and (orientation: landscape) and (scripting: enabled)';
+const WIDE = '(min-width: 1024px) and (min-height: 560px) and (orientation: landscape) and (scripting: enabled)';
 const TOP = 92; // 다 올라간 유리판의 위쪽 여백. 로고 아래예요 (px)
 const SMALL = 420; // 처음 유리판의 폭. pages/index.astro의 --small과 같게 두세요
 const BOTTOM = 88; // 처음 유리판의 아래쪽 여백. 메뉴 바로 위예요
@@ -89,5 +89,8 @@ export function setupHomeScroll(root: ParentNode = document) {
     if (!wide.matches) panel.style.cssText = picture.style.cssText = '';
     measure();
   });
-  new ResizeObserver(measure).observe(sheet); // 글꼴이 늦게 와서 높이가 달라질 때
+  // 글꼴이 늦게 와서 높이가 달라질 때
+  const watcher = new ResizeObserver(measure);
+  watcher.observe(sheet);
+  watcher.observe(cells);
 }
