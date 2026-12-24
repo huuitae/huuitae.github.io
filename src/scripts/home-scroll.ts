@@ -50,9 +50,12 @@ export function setupHomeScroll(root: ParentNode = document) {
       small = { width: SMALL, height: first, top: innerHeight - BOTTOM - first };
       full = { width, height, top: Math.max(TOP, hold - height / 2), left: inner!.getBoundingClientRect().left };
 
-      // 고양이 얼굴(원본 1200x900에서 세로 634까지)이 멈춘 흰 바탕 바로 위에 오게 올려요.
-      const face = picture!.offsetTop + picture!.offsetWidth * 0.75 * 0.704;
-      shift = Math.min(0, hold - 12 - face);
+      // 고양이 턱(원본 폭 1200에서 세로 634)이 멈춘 흰 바탕 바로 위에 오게 올려요.
+      // 모자(세로 377부터)가 화면 위로 잘리면 턱이 조금 가려질 만큼만 덜 올려요.
+      const unit = picture!.offsetWidth / 1200;
+      const chin = hold - 12 - (picture!.offsetTop + 634 * unit);
+      const hat = 8 - (picture!.offsetTop + 377 * unit);
+      shift = Math.min(0, between(chin, hat, chin + 24 * unit));
     }
     update();
   }

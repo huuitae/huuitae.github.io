@@ -34,7 +34,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
     container-type: inline-size; /* 아래의 100cqw가 이 영역의 폭이 돼요 */
     position: relative;
     overflow: hidden;
-    background: light-dark(#f0895a, #6d3f63);
+    background: light-dark(#b3c7dc, #43557f);
   }
   .content {
     position: relative;
@@ -173,8 +173,8 @@ const Logo = size === 'home' ? 'h1' : 'div';
       inset: 0 0 auto;
     }
     .sea-home .sea-picture {
-      --w: max(108cqw, var(--height) * 4 / 3);
-      top: min(0px, 100svh - 240px - var(--h) * 0.7044); /* 턱이 원본에서 세로 634예요 */
+      --w: max(100cqw, var(--height) * 4 / 3);
+      top: min(0px, 100svh - 240px - var(--h) * 0.7244); /* 목도리 아래쪽이 원본에서 세로 652예요 */
       will-change: transform;
     }
   }
