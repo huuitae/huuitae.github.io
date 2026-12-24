@@ -127,7 +127,7 @@ export default ErrorBoundary;
 
 `componentDidCatch()` 메서드에서 `react-toastify` 라이브러리의 `toast.error()` 함수에 전달된 error 객체의 메시지와 같이 표출할 아이콘 컴포넌트를 넣어줍니다.
 
-보이는 화면은 그대로 유지할 것이기 때문에 `render()`함수에서는 `children`을 그대로 반환해줍니다.
+화면을 다시 보여주기 위해 `render()` 함수에서는 `children`을 그대로 반환해줍니다. 이때 자식 컴포넌트는 새로 만들어지기 때문에 입력하던 값 같은 state는 초기화됩니다. 다시 렌더링해도 같은 에러가 발생하면 화면 전체가 사라질 수 있으므로, 실제 서비스에서는 `hasError`가 `true`일 때 대체 UI를 반환하는 것이 안전합니다.
 
 이제 `ErrorBoundary`를 사용해보겠습니다.
 

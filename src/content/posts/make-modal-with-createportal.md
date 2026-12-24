@@ -27,7 +27,7 @@ createPortal(children, domNode, key?)
 
 ```tsx
 return createPortal(
-  <p>모달입니다</p>
+  <p>모달입니다</p>,
   document.body
 );
 ```
@@ -48,8 +48,8 @@ return (
 
 // Modal
 return createPortal(
-  <p>모달입니다</p>
-  document.getElementById("modal-root");
+  <p>모달입니다</p>,
+  document.getElementById("modal-root")
 );
 ```
 
@@ -72,7 +72,7 @@ const Modal = ({ ref, className, onCancel, children }: ModalProps) => {
   return createPortal(
     <dialog
       className={cn(
-        "flex flex-col gap-6 bg-white",
+        "open:flex flex-col gap-6 bg-white",
         "rounded-2xl border border-gray-200",
         "shadow-[0_16px_32px_-4px_rgba(12,12,13,0.1)]",
         className
@@ -86,6 +86,8 @@ const Modal = ({ ref, className, onCancel, children }: ModalProps) => {
   );
 };
 ```
+
+닫힌 `<dialog>`는 원래 화면에 보이지 않지만, `flex`를 그대로 넣으면 닫혀 있어도 보이게 됩니다. 그래서 열렸을 때만 적용되는 `open:flex`를 사용합니다.
 
 ---
 

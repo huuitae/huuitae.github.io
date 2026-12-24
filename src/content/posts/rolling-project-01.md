@@ -176,6 +176,7 @@ export const useGetAllEmojiData = (emojiParams) => {
     },
     gcTime: 0,
   });
+};
 ```
 
 아까 위에서 사용했던 `useGetAllEmojiData`를 `useInfiniteQuery`훅으로 수정하였습니다.

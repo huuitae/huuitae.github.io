@@ -27,7 +27,7 @@ const newName = useRef<string>(name);
 - text를 이용해 입력된 내용이 변경되었는지 감지합니다. API 호출 함수의 딜레이를 줄 `setTimeout()` 함수 값을 담을 변수를 useRef를 통해 선언합니다.
 - `newDescription`과 `newName`은 각각 입력된 내용, 제목을 저장하는 역할을 수행합니다.
 
-`newDescriprtion`을 ref로 선언한 이유는 해당 이벤트에 직접 접근하여 입력된 내용을 가져와 API로 전송하기 위함입니다. 만약 state로 선언해서 사용하게 된다면 마지막으로 리렌더링이 일어나기 전의 내용이 API로 전송됩니다.
+`newDescriprtion`을 ref로 선언한 이유는 해당 이벤트에 직접 접근하여 입력된 내용을 가져와 API로 전송하기 위함입니다. 이벤트 핸들러 안에서 바로 state를 읽으면 리렌더링이 일어나기 전의 내용을 읽게 되지만, ref는 바꾼 값을 바로 읽을 수 있습니다.
 
 ```js
 // 입력한 내용
@@ -57,7 +57,7 @@ textarea에서 입력되는 내용을 `trim()` 함수를 통해 맨 앞과 맨 �
 
 ```js
 useEffect(() => {
-  if (isPending) return;
+  if (isPending || text === undefined) return;
 
   timer.current = setTimeout(() => {
     mutate({
@@ -80,9 +80,9 @@ useEffect(() => {
 
 useEffect 훅의 로직입니다.
 
-먼저 컴포넌트가 렌더링 될 때 `isPending`으로 기존 상세 정보가 있는지 확인하는 tanstack-query의 상태입니다. 데이터가 있는 상태라면 `setTimeout()` 함수안에 콜백으로 내용 저장을 위한 함수를 500ms 이후에 실행하도록 합니다. 500ms 이내로 타이핑이 계속된다면 useEffect 훅 내부의 로직이 게속 실행되고, 타이핑을 다 멈추고 나서 500ms가 지나면 API를 호출합니다.
+먼저 컴포넌트가 렌더링 될 때 `isPending`으로 기존 상세 정보가 있는지 확인하는 tanstack-query의 상태입니다. `text`가 `undefined`라면 아직 입력한 내용이 없으므로 저장하지 않습니다. 데이터가 있고 내용을 입력한 상태라면 `setTimeout()` 함수안에 콜백으로 내용 저장을 위한 함수를 500ms 이후에 실행하도록 합니다. 500ms 이내로 타이핑이 계속된다면 useEffect 훅 내부의 로직이 게속 실행되고, 타이핑을 다 멈추고 나서 500ms가 지나면 API를 호출합니다.
 
 ![입력을 멈춘 뒤에만 저장 요청이 나가는 모습](./images/use-debouncing/01.gif)
 *Debouncing 로직 테스트*
 
-이렇게 데이터의 유실 방지 및 UX를 향상시킨 텍스트 입력창을 제작해보았습니다.
+이렇게 저장 버튼 없이도 내용이 저장되는 텍스트 입력창을 제작해보았습니다. 다만 입력 후 0.5초 안에 창을 닫으면 마지막 내용이 저장되지 않으므로, 닫을 때 한 번 더 저장하는 처리가 필요합니다.
