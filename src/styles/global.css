@@ -186,6 +186,39 @@ mark {
     inset -1px -1.5px 1px -0.5px var(--edge-light);
 }
 
+/* 제목이 놓이는 유리판: 홈의 새 글, 글 읽기의 제목 */
+.card {
+  display: block;
+  width: 100%;
+  padding: 24px 24px 22px;
+  text-decoration: none;
+}
+.card span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.card :is(h1, h2) {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+.card p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (min-width: 700px) {
+  .card {
+    padding: 28px 30px 26px;
+  }
+  .card :is(h1, h2) {
+    font-size: 29px;
+  }
+}
+
 /* 대비 높이기, 투명도 줄이기: 유리를 단색 판으로 */
 @media (prefers-contrast: more) {
   .glass,

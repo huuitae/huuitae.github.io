@@ -1,5 +1,6 @@
 /**
- * 그림 영역(Sea.astro) 위의 유리판(.glass)에 굴절된 배경을 그려 넣어요.
+ * 유리판(.glass)에 굴절된 배경을 그려 넣어요.
+ * 뒤에 비치는 건 그림(Sea.astro)과, 그 아래쪽을 덮는 단색 바탕(.sheet)이에요.
  * 크기나 밝기가 바뀔 때만 다시 그리고, 스크롤할 때는 아무 계산도 하지 않아요.
  * 그리지 못하면 global.css의 흐린 유리(backdrop-filter)가 그대로 보여요.
  */
@@ -27,7 +28,7 @@ function loadImage(src: string) {
 
 const latest = new WeakMap<Element, symbol>();
 
-async function draw(sea: HTMLElement) {
+async function draw(sea: HTMLElement, sheet: HTMLElement | null, panes: HTMLElement[]) {
   const turn = Symbol();
   latest.set(sea, turn);
   const dark = isDark();
@@ -39,12 +40,16 @@ async function draw(sea: HTMLElement) {
   if (!picture || !area.width || !area.height) return;
   const at = picture.getBoundingClientRect(); // 배경 그림의 크기와 자리는 CSS가 정해요
 
+  // 가장 아래 유리판까지 담아요. 40px은 가장자리에서 휘어 들어오는 만큼의 여유예요.
+  const bottom = Math.max(area.bottom, ...panes.map((glass) => glass.getBoundingClientRect().bottom + 40));
+  const height = bottom - area.top;
+
   let ratio = Math.min(2, devicePixelRatio || 1);
-  if (area.width * area.height * ratio * ratio > MAX_PIXELS) ratio = Math.sqrt(MAX_PIXELS / area.width / area.height);
+  if (area.width * height * ratio * ratio > MAX_PIXELS) ratio = Math.sqrt(MAX_PIXELS / area.width / height);
 
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(area.width * ratio);
-  canvas.height = Math.round(area.height * ratio);
+  canvas.height = Math.round(height * ratio);
   const context = canvas.getContext('2d', { willReadFrequently: true })!;
   context.drawImage(
     image,
@@ -53,10 +58,19 @@ async function draw(sea: HTMLElement) {
     at.width * ratio,
     at.height * ratio,
   );
+  if (sheet) {
+    const top = (sheet.getBoundingClientRect().top - area.top) * ratio;
+    const style = getComputedStyle(sheet);
+    const corner = parseFloat(style.borderTopLeftRadius) * ratio;
+    context.fillStyle = style.backgroundColor;
+    context.beginPath();
+    context.roundRect(0, top, canvas.width, canvas.height - top + corner, corner);
+    context.fill();
+  }
   // 1.7이 "보통" 블러예요. 0.85면 약하게, 2.9면 강하게 흐려져요.
   const soft = soften(context.getImageData(0, 0, canvas.width, canvas.height), 4, Math.max(1, Math.round(1.7 * ratio)));
 
-  for (const glass of sea.querySelectorAll<HTMLElement>('.glass')) {
+  for (const glass of panes) {
     const box = glass.getBoundingClientRect();
     const pane = {
       x: Math.round((box.left - area.left) * ratio),
@@ -83,19 +97,21 @@ async function draw(sea: HTMLElement) {
 export function setupGlass(root: ParentNode = document) {
   const sea = root.querySelector<HTMLElement>('.sea');
   if (!sea) return;
+  const sheet = root.querySelector<HTMLElement>('.sheet');
+  const panes = [...root.querySelectorAll<HTMLElement>('.glass')];
 
   let frame = 0;
   const redraw = () => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      draw(sea).catch(() => {
-        for (const glass of sea.querySelectorAll<HTMLElement>('.glass')) delete glass.dataset.drawn;
+      draw(sea, sheet, panes).catch(() => {
+        for (const glass of panes) delete glass.dataset.drawn;
       });
     });
   };
   // 화면 폭이 바뀌거나 글꼴이 늦게 와서 유리판 크기가 달라질 때 (처음 한 번도 여기서 그려요)
   const watcher = new ResizeObserver(redraw);
   watcher.observe(sea);
-  sea.querySelectorAll('.glass').forEach((glass) => watcher.observe(glass));
+  panes.forEach((glass) => watcher.observe(glass));
   document.addEventListener('themechange', redraw);
 }

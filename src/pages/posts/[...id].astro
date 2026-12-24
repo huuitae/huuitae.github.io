@@ -26,13 +26,15 @@ const { Content, headings } = await render(post);
 ---
 
 <Base title={post.data.title} description={post.data.description} current="posts" progress>
-  <Sea size="post">
-    <Glass class="card">
-      <span>{postMeta(post)}</span>
-      <h1>{post.data.title}</h1>
-    </Glass>
-  </Sea>
+  <Sea size="post" />
   <main class="sheet post-body">
+    {/* 본문 맨 위에 놓이고, 윗부분만 그림에 걸쳐서 유리로 비쳐 보여요 */}
+    <div class="title">
+      <Glass class="card">
+        <span>{postMeta(post)}</span>
+        <h1>{post.data.title}</h1>
+      </Glass>
+    </div>
     <Toc headings={headings} />
     <article class="prose">
       <Content />
@@ -53,6 +55,17 @@ const { Content, headings } = await render(post);
 </script>
 
 <style>
+  .title {
+    --overlap: 72px; /* 유리판이 그림 위로 올라가는 높이 */
+    max-width: 680px;
+    margin: calc(-26px - var(--overlap)) auto 28px; /* 26px은 .sheet의 위쪽 여백 */
+  }
+  @media (min-width: 700px) {
+    .title {
+      margin-top: calc(-36px - var(--overlap));
+      margin-bottom: 36px;
+    }
+  }
   .near {
     max-width: 680px;
     margin: 30px auto 0;
@@ -65,10 +78,11 @@ const { Content, headings } = await render(post);
     .post-body {
       display: grid;
       grid-template-columns: 200px minmax(0, 680px);
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto auto 1fr;
       gap: 0 60px;
       justify-content: center;
     }
+    .title,
     .prose,
     .near {
       grid-column: 2;
