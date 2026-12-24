@@ -1,7 +1,7 @@
 ---
 // 화면 위쪽 그림 영역. 배경 그림 + 로고 + 밝기 버튼
 // 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(1200x1600)로 바꾸세요. 위쪽 1200x900에 장면이 있고, 그 아래는 바닥이 이어져요.
-import { site } from '../../site.config';
+import { home, site } from '../../site.config';
 import { href } from '../lib/url';
 import Glass from './Glass.astro';
 
@@ -22,6 +22,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg>
       </Glass>
     </div>
+    {size === 'home' && home.intro && <p class="intro">{home.intro}</p>}
   </div>
 </header>
 
@@ -47,7 +48,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
   .sea-home {
     --height: max(810px, 100svh);
     --zoom: 0.8;
-    --below: 430px; /* 고양이 아래로 비워 둘 높이. 클수록 고양이가 올라가요 */
+    --below: 350px; /* 고양이 아래로 비워 둘 높이. 클수록 고양이가 올라가요 */
   }
   .sea-post {
     --height: 470px;
@@ -95,6 +96,17 @@ const Logo = size === 'home' ? 'h1' : 'div';
   }
   .logo a {
     text-decoration: none;
+  }
+  /* 홈에서 블로그 이름 아래에 나오는 소개 한 줄 */
+  .intro {
+    margin-top: -8px;
+    color: var(--on-glass);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    /* 눈 덮인 산이나 돛 위에서도 읽히게 글자 둘레를 배경과 비슷한 색으로 번지게 해요 */
+    --halo: light-dark(rgb(255 255 255 / 0.75), rgb(14 22 48 / 0.9));
+    text-shadow: 0 0 2px var(--halo), 0 0 6px var(--halo), 0 0 12px var(--halo);
   }
 
   .theme-button {
@@ -147,7 +159,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
     .sea-home {
       --height: max(940px, 100svh);
       --zoom: 0.75;
-      --below: 560px;
+      --below: 440px;
       --cat: 0.5;
     }
     .sea-post {
@@ -159,6 +171,10 @@ const Logo = size === 'home' ? 'h1' : 'div';
     }
     .logo {
       font-size: 44px;
+    }
+    .intro {
+      margin-top: -6px;
+      font-size: 17px;
     }
   }
   /*

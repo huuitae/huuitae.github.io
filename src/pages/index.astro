@@ -23,7 +23,6 @@ const today = new Date().toISOString().slice(0, 10);
         <div class="cells">
           {newest ? (
             <div class="item">
-              {home.intro && <p class="intro">{home.intro}</p>}
               <a href={postUrl(newest)}>
                 <span class="label">최신 글</span>
                 <h2>{newest.data.title}</h2>
@@ -128,9 +127,6 @@ const today = new Date().toISOString().slice(0, 10);
     margin-top: 3px;
     font-size: 14px;
     line-height: 1.5;
-  }
-  .item .intro {
-    margin: 0 0 10px;
   }
   .item .summary {
     display: none;
