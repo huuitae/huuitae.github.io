@@ -39,8 +39,6 @@ export interface GlassLook {
   rimSharpness: number;
   rimLight: number;
   rimBack: number;
-  /** 빛 반대쪽 안쪽 그늘 */
-  shade: number;
 }
 
 /** ratio는 화면 배율(레티나 2). small은 밝기 버튼처럼 작은 유리예요. */
@@ -53,7 +51,6 @@ export function glassLook(dark: boolean, small: boolean, ratio: number): GlassLo
     rimSharpness: 7 * ratio,
     rimLight: dark ? 0.85 : 1,
     rimBack: dark ? 0.5 : 0.8,
-    shade: 0.25,
   };
 }
 
@@ -156,12 +153,10 @@ export function refract(soft: Soft, pane: Pane, look: GlassLook): Uint8ClampedAr
       const rim =
         Math.pow(edge, look.rimSharpness) *
         (Math.pow(Math.max(0, facing), 1.6) * look.rimLight + Math.pow(Math.max(0, -facing), 2.4) * look.rimBack);
-      const shadow = edge * edge * (3 - 2 * edge) * Math.max(0, -facing) * (1 - edge) * look.shade;
 
       const i = (y * width + x) * 4;
       for (let c = 0; c < 3; c++) {
         let v = sample(pane.x + x - nx * bend, pane.y + y - ny * bend, c);
-        v *= 1 - shadow;
         v = v * (1 - look.tint) + look.color[c] * look.tint;
         out[i + c] = v + (255 - v) * Math.min(1, rim);
       }
