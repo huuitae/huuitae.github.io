@@ -15,7 +15,7 @@ const recent = others.slice(0, 5);
   <Sea size="home" />
   <main class="sheet">
     <div class="inner">
-      <div class="lead inside">
+      <div class="lead">
         {newest ? (
           <Glass as="a" class="card" href={postUrl(newest)}>
             <span>새 글, {newest.data.tag}{newest.data.sample && ', 예시 글'}</span>
@@ -34,10 +34,6 @@ const recent = others.slice(0, 5);
 </Base>
 
 <style>
-  /* 홈의 유리판은 그림에 걸치지 않고 본문 안에 완전히 들어가요 */
-  .inside {
-    margin-top: 0;
-  }
   .more {
     display: grid;
     place-items: center;
