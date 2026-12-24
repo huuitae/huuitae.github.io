@@ -21,13 +21,9 @@ export const postUrl = (post: Post) => href(`posts/${post.id}/`);
 /** 2026-12-24 → 2026.12.24 (설정값의 날짜 그대로, 시간대에 따라 바뀌지 않게) */
 export const formatDate = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '.');
 
-/** 마지막으로 쓴 글의 날짜와 주제(태그)를 알려 주는 문장. 새 글을 올리면 저절로 바뀌어요. */
-export function lastPostNote([newest]: Post[]): string {
-  if (!newest) return '아직 글이 없어요';
-  const { date, tag } = newest.data;
-  const day = `${date.getUTCFullYear()}년 ${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일`;
-  return `${day}에 ${tag} 주제로 마지막 글을 썼어요`;
-}
+/** 마지막 글의 날짜와 주제(태그) 표시. 새 글을 올리면 저절로 바뀌어요. */
+export const lastPostNote = ([newest]: Post[]) =>
+  newest ? `최근 업데이트 ${formatDate(newest.data.date)} · 주제 ${newest.data.tag}` : '아직 글이 없어요';
 
 /** 날짜와 태그 한 줄 */
 export const postMeta = ({ data }: Post) =>
