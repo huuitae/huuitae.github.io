@@ -44,7 +44,7 @@ tag: React
 - **코드 이름:** 코드 블록 첫 줄에 ` ```ts title="파일이름.ts" `처럼 써요.
 - **그림:** `src/content/posts/images/글이름/`에 넣고 `![설명](./images/글이름/파일.png)`으로 불러요. 바로 아랫줄에 `*설명*`을 쓰면 그림 아래에 작은 글씨로 나와요.
 - **다른 글 링크:** `[제목](../다른-글/)`처럼 써요.
-- **눌러보는 예제:** 파일을 `.mdx`로 만들면 컴포넌트를 넣을 수 있어요. `debounce-input.mdx`를 참고하세요.
+- **눌러보는 예제:** 파일을 `.mdx`로 만들면 컴포넌트를 넣을 수 있어요. 맨 위 설정값 아래에 `import Demo from '../../components/Demo.astro';`를 쓰고 본문에 `<Demo />`를 넣어요.
 
 ## 배포 전에 바꿀 곳
 
@@ -59,7 +59,6 @@ tag: React
 
 2. **소개 글:** `site.config.ts`의 `about`. 프로젝트 이름과 설명도 확인해 주세요. 프로젝트 그림은 `src/assets/projects/`에 16:9로 넣고 파일 이름을 `image`에 적어요.
 3. **홈 유리판:** `site.config.ts`의 `home`. `intro`는 블로그 이름 아래의 소개 한 줄, `now`는 요즘 하는 것 한 줄, `memos`는 날마다 하나씩 돌아가며 나오는 한 줄 메모예요. 최신 글과 글 쓴 기록은 글의 `date`로 저절로 채워져요. 글 쓴 기록은 최근 26주에 쓴 글이 없거나 화면 폭이 700px보다 좁으면(휴대폰 세로 화면) 숨겨요.
-4. **예시 글:** `sample: true`가 있는 네 편은 예시라서 `draft: true`로 숨겨 뒀어요. 필요 없으면 지우세요. `debounce-input.mdx`를 지우면 `src/components/DebounceDemo.astro`와 `src/scripts/debounce-demo.ts`도 지워도 돼요.
 
 ## GitHub Pages에 올리기
 

@@ -20,8 +20,6 @@ const posts = defineCollection({
       tag: z.enum(tags, `이 중에서 골라 주세요: ${tags.join(', ')} (새 태그는 content.config.ts에 추가)`),
       /** true면 npm run dev에서만 보이고 배포에서는 빠져요. */
       draft: z.boolean().default(false),
-      /** 처음 들어 있는 예시 글 표시예요. 직접 쓴 글에는 넣지 않아도 돼요. */
-      sample: z.boolean().default(false),
     })
     .refine(({ date, draft }) => draft || !isFuture(date), {
       path: ['date'],

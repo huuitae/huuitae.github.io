@@ -84,11 +84,6 @@
   background: var(--soft);
   font: 600 0.88em var(--mono);
 }
-.prose .note {
-  color: var(--sub);
-  font-size: 14px;
-}
-
 /* 코드 상자 (구조는 lib/code-block.ts) */
 .code {
   overflow: hidden;

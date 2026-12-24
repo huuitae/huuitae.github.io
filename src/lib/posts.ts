@@ -37,4 +37,4 @@ export function countDays(posts: Post[]) {
 
 /** 날짜와 태그 한 줄 */
 export const postMeta = ({ data }: Post) =>
-  [formatDate(data.date), data.tag, data.sample && '예시 글'].filter(Boolean).join(', ');
+  `${formatDate(data.date)}, ${data.tag}`;

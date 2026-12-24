@@ -38,7 +38,6 @@ const { Content, headings } = await render(post);
     <Toc headings={headings} />
     <article class="prose">
       <Content />
-      {post.data.sample && <p class="note">블로그 모습을 보여주려고 넣은 예시 글이에요.</p>}
     </article>
     {(newer || older) && (
       <nav class="near" aria-label="앞뒤 글">
