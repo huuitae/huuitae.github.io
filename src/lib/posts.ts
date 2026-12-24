@@ -3,10 +3,10 @@ import { href } from './url';
 
 export type Post = CollectionEntry<'posts'>;
 
-/** 새 글이 먼저 오도록 정렬한 글 목록. 배포할 때는 draft 글을 빼요. */
+/** 새 글이 먼저 오도록 정렬한 글 목록. 날짜가 같으면 파일 이름이 뒤인 글(02)이 먼저예요. 배포할 때는 draft 글을 빼요. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
+  return posts.sort((a, b) => +b.data.date - +a.data.date || b.id.localeCompare(a.id));
 }
 
 /** 태그와 글 수. 글이 많은 태그가 먼저 와요. */

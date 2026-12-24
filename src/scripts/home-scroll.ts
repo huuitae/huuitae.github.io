@@ -1,6 +1,6 @@
 /**
  * 넓은 화면의 홈에서 스크롤에 맞춰 그림과 유리판을 움직여요.
- *  1) 처음: 새 글만 담긴 작은 유리판이 아래쪽 가운데에 있고, 흰 바탕은 맨 아래에 살짝만 보여요.
+ *  1) 처음: 소개 한 줄과 최신 글만 담긴 작은 유리판이 아래쪽 가운데에 있고, 흰 바탕은 맨 아래에 살짝만 보여요.
  *  2) 내리는 동안: 흰 바탕, 고양이 그림, 유리판이 함께 올라가고, 유리판은 커지면서 나머지 칸이 나타나요.
  *  3) 흰 바탕이 다 올라와 멈춘 뒤: 유리판이 조금 더 올라가다가 왼쪽으로 옮겨 가고, 오른쪽에 글 목록이 나타나요.
  * 흰 바탕은 CSS(position: sticky)로 올라오고 멈춰요. 여기서는 멈출 자리와 나머지가 움직일 거리를 계산해요.
@@ -44,10 +44,9 @@ export function setupHomeScroll(root: ParentNode = document) {
       const hold = innerHeight - peek - rise; // 멈춘 흰 바탕의 위쪽 끝
       sheet!.style.setProperty('--hold', `${hold}px`);
 
-      // 작은 유리판에는 첫 칸(새 글)만 보여요
+      // 작은 유리판에는 첫 칸(소개와 최신 글)만 보여요
       const { width, height, top } = cells!.getBoundingClientRect();
-      const second = cells!.children[1];
-      const first = second ? second.getBoundingClientRect().top - top + 6 : height;
+      const first = cells!.firstElementChild!.getBoundingClientRect().bottom - top + 6;
       small = { width: SMALL, height: first, top: innerHeight - BOTTOM - first };
       settle = Math.min(0, 140 - first); // 그림의 처음 자리(Sea.astro)는 유리판 높이 140px에 맞춰져 있어요
       full = { width, height, top: Math.max(TOP, hold - height / 2), left: inner!.getBoundingClientRect().left };
@@ -87,6 +86,13 @@ export function setupHomeScroll(root: ParentNode = document) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(update);
   }
+
+  // Tab으로 아직 안 보이는 칸이나 글 목록에 가면, 그것이 보이는 자리까지 스크롤해요.
+  document.addEventListener('focusin', ({ target }) => {
+    if (!wide.matches || !(target as Element).matches(':focus-visible')) return;
+    const top = inner.contains(target as Node) ? rise + slide : cells.querySelector('.log') === target ? rise : 0;
+    if (scrollY < top) requestAnimationFrame(() => scrollTo({ top }));
+  });
 
   addEventListener('scroll', next, { passive: true });
   addEventListener('resize', measure);
