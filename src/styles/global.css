@@ -17,11 +17,6 @@
   --edge-soft: light-dark(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1));
   --shadow: light-dark(rgb(16 52 72 / 0.05), rgb(0 0 0 / 0.12)); /* 유리판과 아래 메뉴의 그림자 */
 
-  /* 단색 바탕 위에 놓이는 작은 유리(검색창, 주제 버튼) */
-  --pane-top: light-dark(#ffffff, rgb(255 255 255 / 0.15));
-  --pane-bottom: light-dark(#dcebf1, rgb(255 255 255 / 0.05));
-  --pane-line: light-dark(rgb(60 110 135 / 0.2), rgb(255 255 255 / 0.1));
-
   --font: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   --mono: 'JetBrains Mono Variable', Menlo, monospace;
 }
@@ -205,26 +200,25 @@ mark {
 }
 
 /*
- * 단색 바탕 위의 작은 유리. 뒤에 비칠 그림이 없어서 굴절 대신
- * 위에서 내려오는 빛, 밝은 가장자리, 옅은 그림자로 같은 느낌을 내요.
+ * 단색 바탕 위의 투명한 유리(검색창, 주제 버튼). 색은 채우지 않고
+ * 가장자리의 빛과 두께, 유리판과 같은 옅은 그림자만 넣어요.
  */
 .pane {
+  --rim: 1px color-mix(in srgb, var(--ink) 16%, transparent);
   --edge-light: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.3));
   border: 0;
-  background: linear-gradient(var(--pane-top), var(--pane-bottom));
+  background: none;
   box-shadow:
-    inset 0 0 0 1px var(--pane-line),
+    inset 0 0 0 var(--rim),
     inset 1px 2px 1px -0.5px var(--edge-light),
-    inset -1px -1.5px 1px -0.5px var(--edge-light),
-    0 1px 2px var(--shadow),
-    0 6px 16px var(--shadow);
+    inset -1px -2px 1px -0.5px var(--edge-light),
+    inset 0 -5px 8px -5px color-mix(in srgb, var(--ink) 12%, transparent),
+    0 2px 6px var(--shadow),
+    0 8px 18px var(--shadow);
 }
-/* 고른 버튼은 짙은 유리로 */
+/* 고른 버튼은 색 대신 또렷한 테두리로 구분해요 */
 .pane[aria-pressed='true'] {
-  --pane-top: color-mix(in srgb, var(--ink) 78%, white);
-  --pane-bottom: var(--ink);
-  --pane-line: transparent;
-  --edge-light: rgb(255 255 255 / 0.45);
+  --rim: 1.5px var(--ink);
 }
 
 /* 제목이 놓이는 유리판: 홈의 새 글과 각 화면의 제목 */
@@ -266,13 +260,10 @@ mark {
 /* 대비 높이기, 투명도 줄이기: 유리를 단색 판으로 */
 @media (prefers-contrast: more) {
   .pane {
-    --pane-top: var(--bg);
-    --pane-bottom: var(--bg);
-    --pane-line: var(--ink);
+    --rim: 1px var(--ink);
   }
   .pane[aria-pressed='true'] {
-    --pane-top: var(--ink);
-    --pane-bottom: var(--ink);
+    --rim: 3px var(--ink);
   }
   .glass,
   .glass[data-drawn] {
