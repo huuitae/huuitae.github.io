@@ -9,11 +9,11 @@ tag: Next.js
 
 ## Master/Detail
 
-이번에 맡은 팀 프로젝트에서 할 일 목록을 표출하는 페이지와 그 할 일 목록의 상세 내용을 표출하는 페이지를 구현을 맡게 되었습니다. 해당 페이지는 Master/Detail 패턴으로 구현해야 했습니다. 여기서 Master/Detail 패턴은 왼쪽에는 목록을, 오른쪽에는 상세 내용을 표출하는 UI를 의미합니다.
+이번에 맡은 팀 프로젝트에서 할 일 목록을 표출하는 페이지와 그 할 일 목록의 상세 내용을 표출하는 페이지의 구현을 맡게 되었습니다. 해당 페이지는 Master/Detail 패턴으로 구현해야 했습니다. 여기서 Master/Detail 패턴은 왼쪽에는 목록을, 오른쪽에는 상세 내용을 표출하는 UI를 의미합니다.
 
 ![왼쪽에 목록, 오른쪽에 상세 내용이 있는 Master/Detail 패턴 예시](./images/make-master-detail-ui/01.jpg)
 
-해당 UI를 구현하기 위해 Next.js의 `Parallel Routes`를 이용하여 모달의 형태로 표출된 페이지를 새로고침을 하게 되면 모달이 전체 페이지 형태로 표출되도록 하기 위해 사용했습니다. 새로고침을 해도 목록을 표출하는 페이지와 상세 내용을 표출하는 페이지가 유지되도록 구현하기 위해 `query string`을 사용할 예정입니다.
+해당 UI를 구현하기 위해 Next.js의 `Parallel Routes`를 이용하여 목록 페이지와 상세 페이지를 한 화면에 따로 렌더링했습니다. 새로고침을 해도 목록을 표출하는 페이지와 상세 내용을 표출하는 페이지가 유지되도록 구현하기 위해 `query string`을 사용할 예정입니다.
 
 ## 구현 계획
 
@@ -24,7 +24,7 @@ tag: Next.js
 
 이 상세 페이지는 query string으로 주어진 `task` 값을 사용하여 내용을 가져와 표출합니다. 페이지가 닫힐 때에는 다시 오른쪽으로 슬라이드 애니메이션을 적용하여 페이지를 닫습니다.
 
-애니메이션 구현은 [framer-motion](https://www.npmjs.com/package/framer-motion) 라이브러리를 사용했습니다.
+애니메이션 구현은 [framer-motion](https://www.npmjs.com/package/framer-motion) 라이브러리를 사용했습니다. 지금은 이름이 바뀌어 `motion`을 설치하고 `motion/react`에서 가져오는 방식을 안내하고 있습니다.
 
 처음에는 parallel routes를 사용하지 않고 쿼리스트링만 사용해서 하나의 컴포넌트로 구현해도 괜찮을 것 같다고 생각했었습니다.
 
@@ -74,7 +74,7 @@ export default Layout;
 
 목록 상세 페이지는 `/tasklist?list=1&task=1`과 같은 형태로 접근할 수 있도록 했습니다. 따라서 쿼리스트링의 `task` 값을 사용해 상세 페이지를 표출합니다.
 
-`task` 값을 가져오지 못하게 되면 페이지가 닫히게 될텐데 이 때 바로 컴포넌트가 언마운트 되어 애니메이션을 구현할 수 없는 문제가 있었지만 framer motion 라이브러리의 `<AnimatePresence />` 컴포넌트를 사용하면 컴포넌트가 언마운트 될 때 애니메이션을 구현할 수 있습니다.
+`task` 값을 가져오지 못하게 되면 페이지가 닫히게 될 텐데 이때 바로 컴포넌트가 언마운트 되어 애니메이션을 구현할 수 없는 문제가 있었지만 framer motion 라이브러리의 `<AnimatePresence />` 컴포넌트를 사용하면 컴포넌트가 언마운트 될 때 애니메이션을 구현할 수 있습니다.
 
 ```tsx
 // @task/page.tsx return문
@@ -122,13 +122,13 @@ return (
   );
 ```
 
-`<AnimatePresence />` 컴포넌트가 자식 컴포넌트의 언마운트를 감지하면 애니메이션이 종료될 때 까지 언마운트 시점을 늦춥니다. 따라서 페이지가 사라지는 애니메이션을 전부 표출한 후에 자식 컴포넌트가 언마운트 됩니다.
+`<AnimatePresence />` 컴포넌트가 자식 컴포넌트의 언마운트를 감지하면 애니메이션이 종료될 때까지 언마운트 시점을 늦춥니다. 따라서 페이지가 사라지는 애니메이션을 전부 표출한 후에 자식 컴포넌트가 언마운트 됩니다.
 
-`mode="wait"` 옵션을 사용하면 하나의 구성요소만 렌더링 하게 하고 기존 요소의 애니메이션이 종료될 때 까지 기다린 후 다음 요소에 애니메이션을 적용합니다.
+`mode="wait"` 옵션을 사용하면 하나의 구성요소만 렌더링 하게 하고 기존 요소의 애니메이션이 종료될 때까지 기다린 후 다음 요소에 애니메이션을 적용합니다.
 
 적용된 애니메이션입니다.
 
-```js
+```ts
 const pageVariants = {
   initial: {
     x: '100%',
@@ -161,7 +161,7 @@ const pageVariants = {
 
 이렇게 parallel routes와 쿼리스트링을 사용한 페이지에 framer-motion 라이브러리로 애니메이션을 적용하여 상세 페이지가 오른쪽에서 튀어나오는 master/detail 형태의 페이지를 제작해보았습니다.
 
-해당 페이지를 구현하면서 next.js의 병렬 라우팅 기능을 응용해보고 framer-motion 라이브러리의 사용법도 간단하게 익힐 수 있었습니다.
+해당 페이지를 구현하면서 Next.js의 병렬 라우팅 기능을 응용해보고 framer-motion 라이브러리의 사용법도 간단하게 익힐 수 있었습니다.
 
 > [_Master the Master-Detail Pattern - Windows Blogs_](https://blogs.windows.com/windowsdeveloper/2017/05/01/master-master-detail-pattern/)
 > 

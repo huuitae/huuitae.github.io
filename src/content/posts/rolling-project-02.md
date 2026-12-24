@@ -20,7 +20,7 @@ tag: 팀플
 
 ## URL 공유 기능 구현
 
-해당 기능을 구현하기 위해 JS 내장 객체인 `navigator`의 `clipboard`를 사용하였습니다. 이 clipboard에 현재 페이지의 URL을 등록하여 다른 곳으로 복사가 가능하도록 하겠습니다.
+해당 기능을 구현하기 위해 브라우저가 제공하는 객체인 `navigator`의 `clipboard`를 사용하였습니다. 이 clipboard에 현재 페이지의 URL을 등록하여 다른 곳으로 복사가 가능하도록 하겠습니다.
 
 ```js
 const { pathname } = useLocation()
@@ -48,17 +48,17 @@ React Router의 `useLocation`훅을 통해 현재 경로를 가져온 후 .env �
 
 ![Kakao Developers의 전체 앱 화면](./images/rolling-project-02/02.png)
 
-접속하면 이런 페이지가 나오게 되는데 이전에 등록한 앱이 없다면 아무것도 없을 것 입니다. 우측 상단의 `앱 생성` 버튼을 클릭하여 등록할 앱을 생성하면 위의 이미지처럼 생성된 앱이 표기되는데 이를 클릭합니다.
+접속하면 이런 페이지가 나오게 되는데 이전에 등록한 앱이 없다면 아무것도 없을 것입니다. 우측 상단의 `앱 생성` 버튼을 클릭하여 등록할 앱을 생성하면 위의 이미지처럼 생성된 앱이 표기되는데 이를 클릭합니다.
 
 ![Kakao Developers의 앱 대시보드](./images/rolling-project-02/03.png)
 
 그럼 대시보드 페이지로 이동하게되고 이 앱의 통계와 설정 사항을 확인할 수 있습니다. 왼쪽의 메뉴에서 앱을 클릭하여 `일반` 탭을 클릭합니다.
 
-앱 > 일반 페이지에서는 해당 앱의 API 호출 키와 사이트 도메인을 등록하는 부분이 있습니다. 앱 키에서는 JavaScript키를 사용할 것이고, Web 항목에서 사이트 도메인을 등록해줍니다. 여기에 배포할 사이트 링크와 개발에 사용할 로컬호스트 링크를 등록합니다.
+앱 > 일반 페이지에서는 해당 앱의 API 호출 키와 사이트 도메인을 등록하는 부분이 있습니다. 앱 키에서는 JavaScript키를 사용할 것이고, Web 항목에서 사이트 도메인을 등록해줍니다. 여기에 배포할 사이트 링크와 개발에 사용할 로컬호스트 링크를 등록합니다. (2026년 12월 기준으로는 앱 > 플랫폼 키 > JavaScript 키의 JavaScript SDK 도메인에서 등록합니다.)
 
 ![Web 플랫폼에 사이트 도메인을 등록한 화면](./images/rolling-project-02/04.png)
 
-추가로 해당 기능은 무료로 사용가능한 기능으로, 해당 앱을 운영하는 멤버로 등록되어있어야 사용이 가능합니다.
+추가로 해당 기능은 기본 쿼터 안에서 무료로 사용할 수 있습니다.
 
 멤버를 추가하고 싶다면 왼쪽 메뉴의 멤버 항목을 클릭하여 멤버를 추가할 수 있습니다.
 
@@ -68,7 +68,7 @@ React Router의 `useLocation`훅을 통해 현재 경로를 가져온 후 .env �
 
 ![Kakao Developers의 도구 페이지](./images/rolling-project-02/05.png)
 
-위의 이미지와 같은 페이지로 이동하게 될텐데 여기서 메시지 템플릿으로 이동합니다. 이전에 등록해놓은 앱이 보이면 해당 앱을 클릭합니다.
+위의 이미지와 같은 페이지로 이동하게 될 텐데 여기서 메시지 템플릿으로 이동합니다. 이전에 등록해놓은 앱이 보이면 해당 앱을 클릭합니다.
 
 ![메시지 템플릿 검색 화면](./images/rolling-project-02/06.png)
 
@@ -90,9 +90,13 @@ React Router의 `useLocation`훅을 통해 현재 경로를 가져온 후 .env �
 
 ## Kakao SDK 사용
 
-이제 기능 구현을 위해 카카오 API 플랫폼에서 제공하는 [JavaScript SDK](https://developers.kakao.com/docs/latest/ko/javascript/getting-started)를 다운받아 사용해야합니다. 링크의 문서 내용을 참고하여 실제 기능을 구현해보겠습니다.
+이제 기능 구현을 위해 카카오 API 플랫폼에서 제공하는 [JavaScript SDK](https://developers.kakao.com/docs/latest/ko/javascript/getting-started)를 다운받아 사용해야 합니다. 링크의 문서 내용을 참고하여 실제 기능을 구현해보겠습니다.
 
 문서의 내용대로 SDK를 사용하기 위한 `<script>`를 index.html 파일에 넣고 SDK를 초기화합니다.
+
+```js
+Kakao.init('JavaScript 키')
+```
 
 카카오톡에서 제공하는 기본적인 템플릿을 사용하지 않고 따로 커스텀한 템플릿을 사용했기 때문에 SDK의 `sendCustom` 메서드를 사용합니다.
 

@@ -32,7 +32,7 @@ export const home = {
     'dialog는 showModal()로 열어야 모달이 됩니다',
     '입력이 멈춘 뒤에 저장하면 API 호출이 줄어듭니다',
     'defer 스크립트는 HTML 파싱이 끝난 뒤 실행됩니다',
-    'generateMetadata가 무거우면 화면 전환도 느려집니다',
+    'generateMetadata의 느린 요청은 화면 전환을 늦출 수 있습니다',
     'query key는 queryOptions로 한곳에 모아 둡니다',
   ],
 };

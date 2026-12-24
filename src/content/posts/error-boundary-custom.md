@@ -7,7 +7,7 @@ tag: React
 
 ## 에러 화면
 
-React를 사용해서 개발할 때 에러를 마주하게 되면 기존에 렌더링된 화면이 사라지고 에러가 표출 UI가 보이게 됩니다.
+React를 사용해서 개발할 때 에러를 마주하게 되면 기존에 렌더링된 화면이 사라지고 에러 화면이 보이게 됩니다.
 
 ![화면 전체를 덮은 Next.js의 에러 화면](./images/error-boundary-custom/01.png)
 *Next.js의 에러 화면*
@@ -131,7 +131,7 @@ export default ErrorBoundary;
 
 이제 `ErrorBoundary`를 사용해보겠습니다.
 
-에러가 발생할 가능성이 있는 컴포넌트 `<ErrorBoundary>` 컴포넌트를 씌워줍니다.
+에러가 발생할 가능성이 있는 컴포넌트에 `<ErrorBoundary>` 컴포넌트를 씌워줍니다.
 
 ```tsx
 export default function Layout({ children }: { children: ReactNode }) {
@@ -166,4 +166,4 @@ return (
 
 ---
 
-> [에러 경계 - react lagacy](https://ko.legacy.reactjs.org/docs/error-boundaries.html)
+> [에러 경계 - React legacy](https://ko.legacy.reactjs.org/docs/error-boundaries.html)

@@ -1,13 +1,13 @@
 ---
 title: 이모지 선택 컴포넌트 제작기
-description: emoji-picker-react로 이모지 남기기, Tanstack-Query로 더 불러오기 기능 구현해보기
+description: emoji-picker-react로 이모지 남기기, TanStack Query로 더 불러오기 기능 구현해보기
 date: 2026-01-15
 tag: 팀플
 ---
 
 ![수많은 이모지가 모여 하나의 모양을 이룬 그림](./images/rolling-project-01/06.webp)
 
-## 기능
+## 기능 소개
 
 상대방의 롤링 페이퍼에 이모지를 남기는 기능 개발을 맡았습니다. 이 기능이 정확히 어떤 기능인지 한 번 알아보겠습니다.
 
@@ -22,9 +22,9 @@ tag: 팀플
 
 이렇게 크게 3가지의 기능을 지니고 있는데, 여기서 먼저 이모지 추가 기능을 구현해보겠습니다.
 
-### 이모지 추가 기능
+## 이모지 추가 기능
 
-이 이모지를 남기기 기능 구현을 위해서 라이브러리를 사용하기로 했습니다. 그 중 제가 사용한 라이브러리는 [emoji-picker-react](https://www.npmjs.com/package/emoji-picker-react) 라이브러리를 사용했습니다.
+이 이모지를 남기기 기능 구현을 위해서 라이브러리를 사용하기로 했습니다. 그중 [emoji-picker-react](https://www.npmjs.com/package/emoji-picker-react) 라이브러리를 사용했습니다.
 
 ![emoji-picker-react로 이모지를 찾아 고르는 모습](./images/rolling-project-01/02.gif)
 *emoji-picker-react*
@@ -36,7 +36,7 @@ tag: 팀플
 ![자주 쓰는 이모지만 한 줄로 보여주는 간략한 선택 창](./images/rolling-project-01/03.png)
 *emoji-picker-react 간략화 ui*
 
-수 많은 이모지중에 자주 쓰는 이모지는 얼추 정해져있기 때문에 매번 모든 이모지들을 표출하기 보다는 위의 이미지처럼 간략하게 이모지를 추가할 수 있는 UI가 필요하다고 생각했습니다.
+수많은 이모지 중에 자주 쓰는 이모지는 얼추 정해져있기 때문에 매번 모든 이모지들을 표출하기 보다는 위의 이미지처럼 간략하게 이모지를 추가할 수 있는 UI가 필요하다고 생각했습니다.
 
 이 emoji-picker-react 라이브러리에서는 `reactionsDefaultOpen={true}` props를 주는 것으로 해당 UI를 구현할 수 있다는 편리함 때문에 해당 라이브러리를 택하게 되었습니다.
 
@@ -60,7 +60,7 @@ const { isOpen, onClickToggle, onClickClose } = useToggle();
 
 라이브러리 설치 후 `<EmojiPicker />` 컴포넌트를 import해 사용합니다. 선언만 하게 된다면 모든 이모지를 선택할 수 있는 요소가 보이게 됩니다.
 
-이모지를 추가하기 위해 `onEmojiClick` props를 통해 이모지를 클릭했을때 실행할 함수를 전달할 수 있습니다.
+이모지를 추가하기 위해 `onEmojiClick` props를 통해 이모지를 클릭했을 때 실행할 함수를 전달할 수 있습니다.
 
 ```js
 const onClickAddEmoji = async (emojiData) => {
@@ -78,17 +78,17 @@ const onClickAddEmoji = async (emojiData) => {
 
 API 요청을 보내면 추가 기능은 끝입니다.
 
-## Tanstack-Query 라이브러리 도입
+## TanStack Query 라이브러리 도입
 
 이모지를 추가한 뒤 추가한 이모지를 바로바로 확인할 수 없는 문제가 있었습니다.
 
-이모지를 다시 표출하기 위해 계속 새로고침을 할 수도 없기에 `state`를 통해 해결하려다 저와 비슷한 문제를 겪고있던 다른 팀원분의 의견과 추후 개발할 기능을 고려하여 `Tanstack-Query` 라이브러리를 도입하자는 결론이 나오게 되었습니다.
+이모지를 다시 표출하기 위해 계속 새로고침을 할 수도 없기에 `state`를 통해 해결하려다 저와 비슷한 문제를 겪고있던 다른 팀원분의 의견과 추후 개발할 기능을 고려하여 `TanStack Query` 라이브러리를 도입하자는 결론이 나오게 되었습니다.
 
 해당 라이브러리의 캐싱, 캐싱 초기화 기능을 활용하여 문제를 해결할 수 있었습니다.
 
 기존에는 이모지를 불러오던 로직에 `isUpdated` state를 추가하여 이모지가 업로드 되면 state 값을 변경해 이모지를 다시 불러오는 방식이었습니다.
 
-`Tanstck-Query` 라이브러리를 도입하여 기존 코드를 깔끔하게 개선할 수 있었습니다.
+`TanStack Query` 라이브러리를 도입하여 기존 코드를 깔끔하게 개선할 수 있었습니다.
 
 ```js
 export const useGetAllEmojiData = (postId) => {
@@ -145,11 +145,11 @@ export const usePostEmoji = () => {
 
 해당 훅에서 반환한 `mutate()`로 매개변수를 넘겨 받아 useMutation의 mutationFn을 실행할 수 있습니다.
 
-### 이모지 더 불러오기 기능
+## 이모지 더 불러오기 기능
 
-`Tanstack-Query` 라이브러리의 `useInfiniteQuery` 훅을 통해 수월하게 개발할 수 있던 기능이었습니다.
+`TanStack Query` 라이브러리의 `useInfiniteQuery` 훅을 통해 수월하게 개발할 수 있던 기능이었습니다.
 
-`useInfiniteQuery` 훅은 데이터를 받아와서 `pages`라는 하나의 배열에 계속해서 담는 방식으로, 무한 스크롤이나 더보기 로직에 주로 사용되는 훅 입니다. tanstack query의 dev툴을 통해 확인해보겠습니다.
+`useInfiniteQuery` 훅은 데이터를 받아와서 `pages`라는 하나의 배열에 계속해서 담는 방식으로, 무한 스크롤이나 더보기 로직에 주로 사용되는 훅 입니다. TanStack Query의 dev툴을 통해 확인해보겠습니다.
 
 ![pages 배열에 데이터가 하나 들어 있는 개발자 도구 화면](./images/rolling-project-01/04.png)
 *useInfiniteQuery 결과*
@@ -211,3 +211,5 @@ const {
 ```
 
 `data`로 실제 데이터에 접근합니다. `fetchNextPage` 함수를 통해 더 보여줄 데이터를 불러옵니다. `hasNextPage` 값을 통해 더 불러올 데이터가 있는지 확인합니다.
+
+이렇게 이모지 추가부터 더 불러오기까지 구현해보았습니다.
