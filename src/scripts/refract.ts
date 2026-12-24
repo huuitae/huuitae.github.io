@@ -98,29 +98,19 @@ export function soften(src: Pixels, scale: number, radius: number): Soft {
   return { data: a, width, height, scale };
 }
 
-/** 유리판 한 장의 픽셀을 만들어요. */
-export function refract(soft: Soft, pane: Pane, look: GlassLook): Uint8ClampedArray<ArrayBuffer> {
-  const { width, height } = pane;
-  const out = new Uint8ClampedArray(width * height * 4);
+/** 유리판의 모양에서만 정해지는 값. 크기가 그대로면 유리판이 움직여도 다시 쓸 수 있어요. */
+export interface Lens {
+  /** 픽셀마다 네 칸: 가로로 당겨 오는 거리, 세로로 당겨 오는 거리, 테두리 빛, 그늘 */
+  data: Float32Array;
+}
+
+export function makeLens({ width, height, radius: corner }: Pane, look: GlassLook): Lens {
+  const data = new Float32Array(width * height * 4);
   const halfW = width / 2;
   const halfH = height / 2;
-  const radius = Math.min(pane.radius, halfW, halfH);
+  const radius = Math.min(corner, halfW, halfH);
   const lightX = -0.5; // 빛은 왼쪽 위에서 와요
   const lightY = -0.866;
-
-  // 흐린 그림에서 (x, y) 자리의 색을 이웃 네 칸으로 부드럽게 읽기
-  const sample = (x: number, y: number, c: number) => {
-    x = clamp(x / soft.scale - 0.5, soft.width - 1.01);
-    y = clamp(y / soft.scale - 0.5, soft.height - 1.01);
-    const x0 = x | 0;
-    const y0 = y | 0;
-    const u = x - x0;
-    const v = y - y0;
-    const i = (y0 * soft.width + x0) * 3 + c;
-    const row = soft.width * 3;
-    const s = soft.data;
-    return (s[i] * (1 - u) + s[i + 3] * u) * (1 - v) + (s[i + row] * (1 - u) + s[i + row + 3] * u) * v;
-  };
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -145,25 +135,57 @@ export function refract(soft: Soft, pane: Pane, look: GlassLook): Uint8ClampedAr
         ny = 1;
         depth = radius - ay;
       }
+      if (depth >= look.band) continue; // 가운데는 휘지도 빛나지도 않아요
       if (px < 0) nx = -nx;
       if (py < 0) ny = -ny;
 
       // edge: 안쪽 0 → 가장 바깥 1. 볼록 렌즈처럼 바깥으로 갈수록 급하게 휘어요.
       const edge = clamp(1 - Math.max(depth, 0) / look.band, 1);
       const bend = (1 - Math.sqrt(1 - edge * edge)) * look.push;
-
       const facing = nx * lightX + ny * lightY;
       const rim =
         Math.pow(edge, look.rimSharpness) *
         (Math.pow(Math.max(0, facing), 1.6) * look.rimLight + Math.pow(Math.max(0, -facing), 2.4) * look.rimBack);
-      const shadow = edge * edge * (3 - 2 * edge) * Math.max(0, -facing) * (1 - edge) * look.shade;
 
       const i = (y * width + x) * 4;
+      data[i] = nx * bend;
+      data[i + 1] = ny * bend;
+      data[i + 2] = Math.min(1, rim);
+      data[i + 3] = edge * edge * (3 - 2 * edge) * Math.max(0, -facing) * (1 - edge) * look.shade;
+    }
+  }
+  return { data };
+}
+
+/** 유리판 한 장의 픽셀을 만들어요. */
+export function refract(soft: Soft, pane: Pane, look: GlassLook, lens = makeLens(pane, look)): Uint8ClampedArray<ArrayBuffer> {
+  const { width, height } = pane;
+  const out = new Uint8ClampedArray(width * height * 4);
+  const from = soft.data;
+  const row = soft.width * 3;
+  const maxX = soft.width - 1.01;
+  const maxY = soft.height - 1.01;
+  const clear = 1 - look.tint;
+  const tint = [look.color[0] * look.tint, look.color[1] * look.tint, look.color[2] * look.tint];
+
+  for (let y = 0, i = 0; y < height; y++) {
+    for (let x = 0; x < width; x++, i += 4) {
+      const rim = lens.data[i + 2];
+      const light = (1 - lens.data[i + 3]) * clear;
+
+      // 흐린 그림에서 당겨 온 자리의 색을 이웃 네 칸으로 부드럽게 읽기
+      const sx = clamp((pane.x + x - lens.data[i]) / soft.scale - 0.5, maxX);
+      const sy = clamp((pane.y + y - lens.data[i + 1]) / soft.scale - 0.5, maxY);
+      const x0 = sx | 0;
+      const y0 = sy | 0;
+      const u = sx - x0;
+      const v = sy - y0;
+      const at = y0 * row + x0 * 3;
       for (let c = 0; c < 3; c++) {
-        let v = sample(pane.x + x - nx * bend, pane.y + y - ny * bend, c);
-        v *= 1 - shadow;
-        v = v * (1 - look.tint) + look.color[c] * look.tint;
-        out[i + c] = v + (255 - v) * Math.min(1, rim);
+        const k = at + c;
+        const seen = (from[k] * (1 - u) + from[k + 3] * u) * (1 - v) + (from[k + row] * (1 - u) + from[k + row + 3] * u) * v;
+        const glass = seen * light + tint[c];
+        out[i + c] = glass + (255 - glass) * rim;
       }
       out[i + 3] = 255;
     }
