@@ -170,8 +170,8 @@ const today = new Date().toISOString().slice(0, 10);
     .item {
       padding: 24px 28px;
     }
-    .item:nth-child(2) {
-      border-top: 0;
+    .item + .item:nth-child(2) {
+      border-top: 0; /* 윗줄의 두 번째 칸 위에는 선이 없어요 */
     }
     .item:nth-child(even) {
       border-left: var(--divider);
