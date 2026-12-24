@@ -65,7 +65,13 @@ const today = new Date().toISOString().slice(0, 10);
 </script>
 
 <style>
-  /* 휴대폰에서는 위아래로, 넓은 화면에서는 두 칸씩 놓여요 */
+  /* 첫 화면에서는 아래에 숨어 있다가 스크롤하면 그림 위로 올라와요 */
+  .sheet {
+    margin-top: 0;
+    box-shadow: 0 100px 0 var(--bg); /* 맨 아래 메뉴 뒤로 그림이 비치지 않게 */
+  }
+
+  /* 칸은 위아래로 놓이고, 화면이 넓으면 마지막 두 칸은 나란히 놓여요 */
   .cells {
     --divider: 1px solid color-mix(in srgb, currentColor 16%, transparent);
     padding: 6px 22px;
@@ -163,43 +169,50 @@ const today = new Date().toISOString().slice(0, 10);
   }
   @media (min-width: 700px) {
     .cells {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 8px;
+      padding: 6px 28px;
     }
     .item {
-      padding: 24px 28px;
-    }
-    .item + .item:nth-child(2) {
-      border-top: 0; /* 윗줄의 두 번째 칸 위에는 선이 없어요 */
-    }
-    .item:nth-child(even) {
-      border-left: var(--divider);
-    }
-    .item:last-child:nth-child(odd) {
-      grid-column: 1 / -1; /* 칸이 홀수면 마지막 칸이 한 줄을 다 써요 */
+      padding: 18px 0;
     }
     .label {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-size: 14px;
     }
     .item h2 {
-      font-size: 28px;
+      font-size: 27px;
     }
     .item p {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 15px;
     }
     .item .summary {
       display: block;
-      font-size: 17px;
+      font-size: 16px;
     }
     .item .line {
-      font-size: 19px;
+      font-size: 17px;
     }
     .log {
       --cell: 12px;
       --gap: 4px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .cells {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .item {
+      grid-column: 1 / -1;
+    }
+    .item:nth-child(3):nth-last-child(2) {
+      grid-column: 1;
+      padding-right: 20px;
+    }
+    .item:nth-child(4) {
+      grid-column: 2;
+      padding-left: 20px;
+      border-left: var(--divider);
     }
   }
 </style>

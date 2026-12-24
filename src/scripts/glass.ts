@@ -66,7 +66,8 @@ async function draw(sea: HTMLElement, sheet: HTMLElement | null, panes: HTMLElem
       at.width * ratio,
       at.height * ratio,
     );
-    if (cover && coverStyle && cover.top < top + height) {
+    // 단색 바탕은 그 안에 놓인 유리판에만 비쳐요 (홈에서는 바탕이 유리판 앞을 지나가요)
+    if (cover && coverStyle && sheet.contains(glass) && cover.top < top + height) {
       const corner = parseFloat(coverStyle.borderTopLeftRadius) * ratio;
       const y = (cover.top - top) * ratio;
       context.fillStyle = coverStyle.backgroundColor;

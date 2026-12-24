@@ -44,19 +44,23 @@ const Logo = size === 'home' ? 'h1' : 'div';
     min-height: var(--height);
     padding: 18px 18px 44px;
   }
-  /* 홈은 그림이 첫 화면을 가득 채우고, 글 목록은 스크롤하면 나와요 */
+  /*
+   * 홈은 그림이 첫 화면을 가득 채워요. 스크롤하면 그림은 제자리에 있고
+   * 흰 바탕(.sheet)이 그 위로 올라와요. 그림이 화면보다 길면 끝까지 보인 다음 멈춰요.
+   */
   .sea-home {
     --height: max(810px, 100svh); /* 휴대폰에서는 유리판이 길어서 첫 화면보다 조금 길어요 */
     --zoom: 0.8;
     --below: 430px; /* 고양이 아래로 비워 둘 높이. 클수록 고양이가 올라가요 */
+    position: sticky;
+    top: min(0px, 100svh - var(--height));
   }
   .sea-home .content {
     padding-bottom: 98px; /* 유리판이 아래 메뉴 위에 오도록 */
   }
   .content > :global(.glass) {
     width: 100%;
-    max-width: 1120px;
-    margin: auto auto 0;
+    margin-top: auto;
   }
   .sea-post {
     --height: 470px;
@@ -154,9 +158,13 @@ const Logo = size === 'home' ? 'h1' : 'div';
       padding: 26px 44px 74px;
     }
     .sea-home {
-      --height: max(760px, 100svh);
+      --height: max(700px, 100svh);
       --zoom: 1;
-      --below: 250px;
+      --below: 0px;
+    }
+    /* 유리판은 왼쪽, 고양이는 오른쪽 */
+    .content > :global(.glass) {
+      max-width: clamp(380px, 42cqw, 560px);
     }
     .sea-post {
       --height: 440px;
@@ -167,6 +175,16 @@ const Logo = size === 'home' ? 'h1' : 'div';
     }
     .logo {
       font-size: 44px;
+    }
+  }
+  /* 세로로 긴 태블릿에서는 고양이를 유리판 위로 올려요 */
+  @media (min-width: 700px) and (max-aspect-ratio: 1/1) {
+    .sea-home {
+      --zoom: 0.75;
+      --below: 560px;
+    }
+    .content > :global(.glass) {
+      max-width: 560px;
     }
   }
 </style>
