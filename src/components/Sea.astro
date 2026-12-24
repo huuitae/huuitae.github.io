@@ -163,7 +163,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
   }
   /*
    * 넓은 화면의 홈: 그림은 화면에 고정돼 있고, 스크롤하면 scripts/home-scroll.ts가 위로 올려요.
-   * 처음에는 고양이가 맨 아래의 흰 바탕 바로 위에 엎드려 있어요.
+   * 처음에는 고양이 얼굴이 아래쪽의 작은 유리판(높이 약 140px) 바로 위에 보여요.
    */
   @media (min-width: 1024px) and (min-height: 640px) and (orientation: landscape) and (scripting: enabled) {
     .sea-home {
@@ -174,7 +174,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
     }
     .sea-home .sea-picture {
       --w: max(108cqw, var(--height) * 4 / 3);
-      top: min(0px, 100svh - var(--peek) - 10px - var(--h) * 0.8244); /* 방석 아래쪽이 원본에서 세로 742예요 */
+      top: min(0px, 100svh - 240px - var(--h) * 0.7044); /* 턱이 원본에서 세로 634예요 */
       will-change: transform;
     }
   }

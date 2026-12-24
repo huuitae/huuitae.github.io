@@ -85,9 +85,9 @@ const today = new Date().toISOString().slice(0, 10);
     width: min(100% - 36px, 560px);
     margin: 100px 0 98px; /* 아래 메뉴 위에 오도록 */
   }
-  /* 흰 바탕은 첫 화면 맨 아래에 조금만(--peek) 보이다가 스크롤하면 올라와요 */
+  /* 흰 바탕은 첫 화면 맨 아래에 살짝만(--peek) 보이다가 스크롤하면 올라와요 */
   :global(.page) {
-    --peek: 84px;
+    --peek: 28px;
   }
   .sheet {
     margin-top: calc(var(--peek) * -1);
@@ -247,15 +247,34 @@ const today = new Date().toISOString().slice(0, 10);
       --panel: clamp(430px, 42vw, 540px);
       height: 100svh;
     }
+    /* 처음에는 새 글만 담긴 작은 유리판이고, 스크롤하면 스크립트가 넣는 크기(--width, --height)로 커져요 */
     .panel {
+      --small: 420px;
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       z-index: 3;
       place-self: normal;
-      width: var(--panel);
-      height: fit-content;
-      margin: auto; /* 화면 한가운데 */
+      width: var(--width, var(--small));
+      margin: 0;
+      transform: translate(calc(50vw - var(--small) / 2), calc(100svh - 88px - 140px));
       will-change: transform;
+    }
+    .panel > :global(.glass) {
+      height: var(--height, 140px);
+      overflow: hidden;
+    }
+    .cells {
+      width: var(--panel); /* 유리판이 커지는 동안 글자가 다시 줄바꿈되지 않게 폭을 고정해요 */
+    }
+    .item:first-child {
+      max-width: calc(var(--small) - 56px);
+    }
+    .item:not(:first-child) {
+      opacity: var(--more, 0);
+    }
+    .item .summary {
+      display: none;
     }
     .sheet {
       position: sticky;
@@ -289,12 +308,11 @@ const today = new Date().toISOString().slice(0, 10);
       opacity: 1;
     }
   }
-  /* 세로가 짧은 노트북 화면: 고양이가 잘리지 않게 글을 한 편 줄이고 유리판도 낮춰요 */
+  /* 세로가 짧은 노트북 화면: 고양이가 잘리지 않게 글을 한 편 줄이고 유리판도 조금 낮춰요 */
   @media (min-width: 1024px) and (min-height: 640px) and (max-height: 839px) and (orientation: landscape) and (scripting: enabled) {
     .item {
       padding: 14px 0;
     }
-    .item .summary,
     .inner :global(.row:nth-child(3)) {
       display: none;
     }

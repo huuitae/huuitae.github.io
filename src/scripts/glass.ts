@@ -150,7 +150,11 @@ export function setupGlass(root: ParentNode = document) {
     });
   };
   // 화면 폭이 바뀌거나 글꼴이 늦게 와서 유리판 크기가 달라질 때 (처음 한 번도 여기서 그려요)
-  const watcher = new ResizeObserver(redraw);
+  // 움직이면서 커지는 동안은 건너뛰어요. 그때는 아래의 glassmove가 그려요.
+  let moved = -Infinity;
+  const watcher = new ResizeObserver(() => {
+    if (performance.now() - moved > 140) redraw();
+  });
   watcher.observe(sea);
   panes.forEach((glass) => watcher.observe(glass));
   document.addEventListener('themechange', () => {
@@ -164,7 +168,9 @@ export function setupGlass(root: ParentNode = document) {
     clearTimeout(still);
     still = window.setTimeout(redraw, 140);
     try {
-      if (image) draw(sea, sheet, panes, image, true);
+      if (!image) return;
+      moved = performance.now();
+      draw(sea, sheet, panes, image, true);
     } catch {
       fail();
     }
