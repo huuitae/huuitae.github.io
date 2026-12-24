@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1350" width="1200" height="1350">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
 <defs>
 <linearGradient id="s" x2="0" y2="1">
 <stop stop-color="#0c1a4a"/>
@@ -99,23 +99,23 @@
 <path d="M196 520v-104l74 92Z" fill="#ffe3bd"/>
 <path d="M188 520v-84l-46 78Z" fill="#c4577a"/>
 <path d="M130 526h150l-22 26H156Z" fill="#0d153d"/>
-<rect y="572" width="1200" height="778" fill="#6d3f63"/>
+<rect y="572" width="1200" height="1028" fill="#6d3f63"/>
 <rect y="572" width="1200" height="15" fill="#94597c"/>
-<path d="M-44 587 L-1341 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M48 587 L-1064 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M140 587 L-786 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M232 587 L-509 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M324 587 L-232 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M416 587 L45 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M508 587 L323 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M600 587 L600 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M692 587 L877 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M784 587 L1155 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M876 587 L1432 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M968 587 L1709 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M1060 587 L1986 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M1152 587 L2264 1350" stroke="#54304f" stroke-width="7"/>
-<path d="M1244 587 L2541 1350" stroke="#54304f" stroke-width="7"/>
+<path d="M-44 587 L-1766 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M48 587 L-1428 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M140 587 L-1090 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M232 587 L-752 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M324 587 L-414 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M416 587 L-76 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M508 587 L262 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M600 587 L600 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M692 587 L938 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M784 587 L1276 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M876 587 L1614 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M968 587 L1952 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M1060 587 L2290 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M1152 587 L2628 1600" stroke="#54304f" stroke-width="7"/>
+<path d="M1244 587 L2966 1600" stroke="#54304f" stroke-width="7"/>
 <path d="M560 742c-60-6-46-46-28-72 18-24 40-34 120-34h260c80 0 108 14 124 40 18 28 26 62-34 68Z" fill="#54304f"/>
 <path d="M540 706c-22-34 6-86 60-92 116-14 248-14 364 0 56 8 84 56 60 92-14 22-70 26-242 26s-228-4-242-26Z" fill="#141f55"/>
 <path d="M540 706c-8-12-10-26-4-40 60 24 430 26 494 0 4 14 2 28-6 40-14 22-70 26-242 26s-228-4-242-26Z" fill="#0d153d"/>

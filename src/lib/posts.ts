@@ -25,6 +25,16 @@ export const formatDate = (date: Date) => date.toISOString().slice(0, 10).replac
 export const lastPostNote = ([newest]: Post[]) =>
   newest ? `최근 업데이트 ${formatDate(newest.data.date)} · 주제 ${newest.data.tag}` : '아직 글이 없어요';
 
+/** 글을 쓴 날마다 글 수 { '2026-12-24': 1 } */
+export function countDays(posts: Post[]) {
+  const days: Record<string, number> = {};
+  for (const { data } of posts) {
+    const day = data.date.toISOString().slice(0, 10);
+    days[day] = (days[day] ?? 0) + 1;
+  }
+  return days;
+}
+
 /** 날짜와 태그 한 줄 */
 export const postMeta = ({ data }: Post) =>
   [formatDate(data.date), data.tag, data.sample && '예시 글'].filter(Boolean).join(', ');

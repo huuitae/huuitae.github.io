@@ -1,6 +1,6 @@
 ---
 // 화면 위쪽 그림 영역. 배경 그림 + 로고 + 밝기 버튼 (홈은 유리판도 안에 놓아요)
-// 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(1200x1350)로 바꾸세요. 위쪽 1200x900에 장면이 있고, 그 아래는 바닥이 이어져요.
+// 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(1200x1600)로 바꾸세요. 위쪽 1200x900에 장면이 있고, 그 아래는 바닥이 이어져요.
 import { site } from '../../site.config';
 import { href } from '../lib/url';
 import Glass from './Glass.astro';
@@ -46,16 +46,16 @@ const Logo = size === 'home' ? 'h1' : 'div';
   }
   /* 홈은 그림이 첫 화면을 가득 채우고, 글 목록은 스크롤하면 나와요 */
   .sea-home {
-    --height: max(600px, 100svh);
-    --zoom: 0.95;
-    --below: 300px; /* 고양이 아래로 비워 둘 높이. 클수록 고양이가 올라가요 */
+    --height: max(810px, 100svh); /* 휴대폰에서는 유리판이 길어서 첫 화면보다 조금 길어요 */
+    --zoom: 0.8;
+    --below: 430px; /* 고양이 아래로 비워 둘 높이. 클수록 고양이가 올라가요 */
   }
   .sea-home .content {
     padding-bottom: 98px; /* 유리판이 아래 메뉴 위에 오도록 */
   }
   .content > :global(.glass) {
     width: 100%;
-    max-width: 980px;
+    max-width: 1120px;
     margin: auto auto 0;
   }
   .sea-post {
@@ -70,7 +70,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
     left: min(0px, max(100cqw - var(--w), 100cqw * var(--cat) - var(--w) * 0.6267));
     top: calc((var(--height) - var(--h)) * var(--down));
     width: var(--w);
-    height: calc(var(--w) * 1.125);
+    height: calc(var(--w) * 4 / 3);
     background: url('../assets/sea-light.svg') 0 0 / 100% 100% no-repeat;
   }
   .sea-home .sea-picture {
@@ -154,9 +154,9 @@ const Logo = size === 'home' ? 'h1' : 'div';
       padding: 26px 44px 74px;
     }
     .sea-home {
-      --height: max(620px, 100svh);
+      --height: max(760px, 100svh);
       --zoom: 1;
-      --below: 150px;
+      --below: 250px;
     }
     .sea-post {
       --height: 440px;
