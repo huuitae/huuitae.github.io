@@ -1,0 +1,140 @@
+---
+// 홈 그림 위에 겹쳐 놓는 투명한 층. 털실(커서)이 오면 뜬 눈과 앞발만 덧그려요. 움직임은 scripts/home-cat.ts가 맡아요.
+// 좌표는 배경 그림(sea-light.svg, 1200x1600)과 같아요. 배경의 고양이를 옮기면 여기도 함께 고치세요.
+const head = 'M546 548c-4-62 44-98 106-98s110 34 108 92c-2 56-48 86-108 86s-102-28-106-80Z';
+const scarf = 'M744 482c36 52 24 110-28 140-44 26-98 26-142-6';
+const paws = [
+  { side: 'left', x: 603, y: 631 },
+  { side: 'right', x: 800, y: 600 },
+];
+---
+
+<svg class="awake-cat" viewBox="340 330 750 430" aria-hidden="true">
+  <mask id="cat-neck" maskUnits="userSpaceOnUse" x="540" y="560" width="130" height="130">
+    <circle cx="603" cy="631" r="38" fill="#fff"></circle>
+    <path d={head} fill="#000"></path>
+  </mask>
+
+  {[609, 693].map((x) => (
+    <g class="eye">
+      <g class="blink">
+        <ellipse class="white" cx={x} cy="541" rx="20.5" ry="20"></ellipse>
+        <g class="pupil">
+          <ellipse cx={x} cy="541" rx="10" ry="12.5"></ellipse>
+          <circle cx={x + 3.5} cy="536" r="3.6"></circle>
+        </g>
+      </g>
+    </g>
+  ))}
+
+  {paws.map(({ side, x, y }) => (
+    <g class="paw" data-paw={side} data-x={x} data-y={y}>
+      <path class="edge"></path>
+      <path class="fur"></path>
+      <g class="tip">
+        <ellipse rx="27" ry="25"></ellipse>
+        <path d="M10-10q9 1 14 0M12 0h15M10 10q9-1 14 0"></path>
+      </g>
+      {side === 'right' && <circle class="body" cx={x} cy={y} r="27"></circle>}
+    </g>
+  ))}
+  {/* 왼쪽 앞발이 목도리 밑에서 나오는 것처럼 보이게 목도리를 조금 덧그려요 */}
+  <g class="neck" mask="url(#cat-neck)">
+    <path d={scarf}></path>
+    <path class="stripe" d={scarf}></path>
+  </g>
+</svg>
+
+<script>
+  import { setupHomeCat } from '../scripts/home-cat';
+  setupHomeCat();
+</script>
+
+<style>
+  .awake-cat {
+    --fur: light-dark(#f39a3a, #d8812f);
+    --fur-edge: light-dark(#cf6a22, #a85420);
+    --cream: light-dark(#fff3e0, #ffe3bd);
+    --dark: #3a1c0c;
+    position: absolute;
+    left: calc(100% * 340 / 1200);
+    top: calc(100% * 330 / 1600);
+    width: calc(100% * 750 / 1200);
+    overflow: visible;
+    visibility: hidden;
+    pointer-events: none;
+    fill: none;
+    stroke-linecap: round;
+  }
+  /* data-cat은 scripts/home-cat.ts가 넣어요: awake(깨어 있음), closing(눈을 감는 중), 없으면 자는 중 */
+  .awake-cat[data-cat] {
+    visibility: visible;
+    will-change: transform; /* 움직일 때 배경 그림까지 다시 그리지 않게 */
+  }
+  .eye,
+  .blink {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .eye {
+    transform: scaleY(0.05);
+    transition: transform 0.22s ease-out;
+  }
+  [data-cat='awake'] .eye {
+    transform: none;
+  }
+  [data-cat='awake'] .blink {
+    animation: blink 4.5s 1.5s infinite;
+  }
+  @keyframes blink {
+    0%,
+    4%,
+    100% {
+      transform: none;
+    }
+    2% {
+      transform: scaleY(0.05);
+    }
+  }
+  .white {
+    fill: #fffdf6;
+    stroke: var(--dark);
+    stroke-width: 5;
+  }
+  .pupil ellipse {
+    fill: var(--dark);
+  }
+  .pupil circle {
+    fill: #fff;
+  }
+  .edge {
+    stroke: var(--fur-edge);
+    stroke-width: 50;
+  }
+  .fur {
+    stroke: var(--fur);
+    stroke-width: 40;
+  }
+  .tip ellipse {
+    fill: var(--cream);
+    stroke: var(--fur-edge);
+    stroke-width: 5;
+  }
+  .tip path {
+    stroke: var(--fur-edge);
+    stroke-width: 4;
+  }
+  .body {
+    fill: var(--fur);
+  }
+  .neck path {
+    stroke: light-dark(#d63d53, #b8354c);
+    stroke-width: 40;
+    stroke-linecap: butt;
+  }
+  .neck .stripe {
+    stroke: light-dark(#fff4e6, #f2e4d2);
+    stroke-dasharray: 9 33;
+    stroke-dashoffset: -14;
+  }
+</style>

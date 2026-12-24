@@ -3,6 +3,7 @@
 // 그림을 바꾸려면 src/assets/sea-light.svg, sea-dark.svg를 같은 비율(1200x1600)로 바꾸세요. 위쪽 1200x900에 장면이 있고, 그 아래는 바닥이 이어져요.
 import { home, site } from '../../site.config';
 import { href } from '../lib/url';
+import AwakeCat from './AwakeCat.astro';
 import Glass from './Glass.astro';
 
 interface Props {
@@ -13,7 +14,7 @@ const Logo = size === 'home' ? 'h1' : 'div';
 ---
 
 <header class:list={['sea', `sea-${size}`]}>
-  <div class="sea-picture"></div>
+  <div class="sea-picture">{size === 'home' && <AwakeCat />}</div>
   <div class="content">
     <div class="top">
       <Logo class="logo"><a href={href()}>{site.title}</a></Logo>
@@ -52,6 +53,14 @@ const Logo = size === 'home' ? 'h1' : 'div';
   }
   .sea-post {
     --height: 470px;
+  }
+
+  /* 홈 그림 위에서는 커서가 털실이 돼요. 누를 수 있는 것 위에서는 원래 커서가 나와요 */
+  @media (hover: hover) and (pointer: fine) {
+    .sea-home {
+      cursor: url('../assets/yarn.png') 19 19, auto;
+      cursor: image-set(url('../assets/yarn.png') 1x, url('../assets/yarn@2x.png') 2x) 19 19, auto;
+    }
   }
 
   /* 고양이(원본 1200x900의 752, 545)가 늘 보이게 그림 자리를 잡아요 */

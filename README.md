@@ -85,9 +85,10 @@ src/
     post-list.ts          검색과 태그
     home.ts               홈의 한 줄 메모와 글 쓴 기록
     home-scroll.ts        홈에서 스크롤에 따라 그림과 유리판 움직이기
+    home-cat.ts           홈의 고양이가 털실(커서)을 쫓게 하기
     theme.ts, post.ts     다크 모드, 읽은 정도와 코드 복사
   styles/                 색과 공통 모양(global.css), 본문 모양(prose.css)
-  assets/                 밝은 바다, 밤바다 그림
+  assets/                 밝은 바다, 밤바다 그림, 털실 커서, 프로젝트 그림
 ```
 
 `.astro` 파일은 `---` 사이가 빌드할 때만 도는 코드이고, 그 아래가 JSX와 비슷한 화면이에요. Next.js의 서버 컴포넌트처럼 생각하면 편해요.
