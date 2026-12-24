@@ -53,7 +53,7 @@ export function glassLook(dark: boolean, small: boolean, ratio: number): GlassLo
     rimSharpness: 7 * ratio,
     rimLight: dark ? 0.85 : 1,
     rimBack: dark ? 0.5 : 0.8,
-    shade: 0.5,
+    shade: 0.25,
   };
 }
 
