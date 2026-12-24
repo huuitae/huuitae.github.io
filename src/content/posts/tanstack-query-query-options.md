@@ -128,7 +128,7 @@ export default usePatchTaskList;
 
 할 일 목록 수정이 성공하면 할 일 목록을 refetch 합니다. `onSuccess`에서 `patchTaskList`의 매개변수 값을 사용해 query key를 가져와서 사용합니다.
 
-`mutationOptions`를 사용해서 `useMutation`훅의 옵션들도 따로 선언할 수 있긴하지만 저의 경우에는 `onSuccess`에서 `queryClient`를 사용하기 위해 `useQueryClient()`훅을 사용하기 때문에 객체 안에서 훅을 호출할 수 없어 커스텀 훅으로 두었습니다. 최근 버전에서는 `onSuccess`의 마지막 인자인 `context.client`로도 `queryClient`를 사용할 수 있습니다. 또한 query key를 중복해서 사용하는 경우가 거의 없기 때문에 `useMutation`은 커스텀 훅을 통해 따로 데이터를 전달받는 것이 더 편해보입니다.
+`mutationOptions`를 사용해서 `useMutation`훅의 옵션들도 따로 선언할 수 있긴하지만 저의 경우에는 `onSuccess`에서 `queryClient`를 사용하기 위해 `useQueryClient()`훅이 필요한데, 객체 안에서는 훅을 호출할 수 없어 커스텀 훅으로 두었습니다. 최근 버전에서는 `onSuccess`의 마지막 인자인 `context.client`로도 `queryClient`를 사용할 수 있습니다. 또한 query key를 중복해서 사용하는 경우가 거의 없기 때문에 `useMutation`은 커스텀 훅을 통해 따로 데이터를 전달받는 것이 더 편해보입니다.
 
 ## 마무리
 

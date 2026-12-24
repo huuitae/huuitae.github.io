@@ -24,7 +24,7 @@ tag: 팀플
 
 ## 이모지 추가 기능
 
-이 이모지를 남기기 기능 구현을 위해서 라이브러리를 사용하기로 했습니다. 그중 [emoji-picker-react](https://www.npmjs.com/package/emoji-picker-react) 라이브러리를 사용했습니다.
+이모지 남기기 기능 구현을 위해서 라이브러리를 사용하기로 했습니다. 그중 [emoji-picker-react](https://www.npmjs.com/package/emoji-picker-react) 라이브러리를 사용했습니다.
 
 ![emoji-picker-react로 이모지를 찾아 고르는 모습](./images/rolling-project-01/02.gif)
 *emoji-picker-react*

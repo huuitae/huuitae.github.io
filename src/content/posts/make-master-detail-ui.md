@@ -24,7 +24,7 @@ tag: Next.js
 
 이 상세 페이지는 query string으로 주어진 `task` 값을 사용하여 내용을 가져와 표출합니다. 페이지가 닫힐 때에는 다시 오른쪽으로 슬라이드 애니메이션을 적용하여 페이지를 닫습니다.
 
-애니메이션 구현은 [framer-motion](https://www.npmjs.com/package/framer-motion) 라이브러리를 사용했습니다. 지금은 이름이 바뀌어 `motion`을 설치하고 `motion/react`에서 가져오는 방식을 안내하고 있습니다.
+애니메이션 구현은 [framer-motion](https://www.npmjs.com/package/framer-motion) 라이브러리를 사용했습니다. 지금은 라이브러리 이름이 Motion으로 바뀌어, 공식 문서에서는 `motion`을 설치하고 `motion/react`에서 가져오는 방식을 안내하고 있습니다.
 
 처음에는 parallel routes를 사용하지 않고 쿼리스트링만 사용해서 하나의 컴포넌트로 구현해도 괜찮을 것 같다고 생각했었습니다.
 

@@ -94,7 +94,7 @@ const fetchTaskList = async (groupId: number, taskListId: number, token: string)
 
 ## 클라이언트에서 처리하기
 
-마지막으로 알아보게 된 방법입니다. 제가 진행했던 프로젝트에서 참고한 Notion 웹 페이지를 개발자 도구로 `meta` 태그들을 확인해보았습니다.
+마지막으로 알아보게 된 방법입니다. 제가 진행했던 프로젝트에서 참고한 Notion 웹 페이지의 `meta` 태그들을 개발자 도구로 확인해보았습니다.
 
 ![노션에서 페이지를 옮길 때 title만 바뀌는 모습](./images/metadata-optimization/05.gif)
 *노션의 title 변경 확인*
