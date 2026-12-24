@@ -1,9 +1,18 @@
 ---
 // 내용은 site.config.ts의 about에서 바꿔요.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import { about } from '../../site.config';
 import Glass from '../components/Glass.astro';
 import Sea from '../components/Sea.astro';
 import Base from '../layouts/Base.astro';
+
+const images = import.meta.glob<ImageMetadata>('../assets/projects/*', { eager: true, import: 'default' });
+const projects = about.projects.map((project) => {
+  const image = project.image && images[`../assets/projects/${project.image}`];
+  if (project.image && !image) throw new Error(`src/assets/projects에 ${project.image} 그림이 없어요 (site.config.ts의 ${project.name})`);
+  return { ...project, image };
+});
 ---
 
 <Base title="소개" description={about.intro} current="about">
@@ -18,10 +27,20 @@ import Base from '../layouts/Base.astro';
         </Glass>
       </div>
       <h2>함께 만든 프로젝트</h2>
-      {about.projects.map(({ name, note, url }) => (
-        <a class="row" href={url} target="_blank" rel="noopener"><b>{name}</b><span>{note}</span></a>
-      ))}
-      <h2>다른 곳</h2>
+      <div class="projects">
+        {projects.map(({ name, summary, role, note, url, image }) => (
+          <a class="project" href={url} target="_blank" rel="noopener">
+            {image && <Image src={image} alt={`${name} 첫 화면`} widths={[360, 720, 1280]} sizes="(min-width: 900px) 312px, (min-width: 560px) 260px, 100vw" />}
+            <div>
+              <b>{name}</b>
+              <span>{summary}</span>
+              <small>맡은 일: {role}</small>
+              <small>{note}</small>
+            </div>
+          </a>
+        ))}
+      </div>
+      <h2>링크</h2>
       {about.links.map(({ name, note, url }) => (
         <a class="row" href={url} target="_blank" rel="noopener"><b>{name}</b><span>{note}</span></a>
       ))}
@@ -35,5 +54,65 @@ import Base from '../layouts/Base.astro';
     margin-top: 16px;
     font-size: 17px;
     line-height: 1.75;
+  }
+
+  /* 휴대폰은 그림 아래에 글, 조금 넓으면 그림 옆에 글, 더 넓으면 카드 세 장 */
+  .projects {
+    display: grid;
+    gap: 26px 22px;
+    margin-top: 14px;
+  }
+  .project {
+    display: grid;
+    gap: 12px 22px;
+    align-content: start;
+    text-decoration: none;
+  }
+  .project img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .project b {
+    display: block;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+  .project span {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .project small {
+    display: block;
+    margin-top: 6px;
+    color: var(--sub);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .project small + small {
+    margin-top: 2px;
+  }
+  .project:hover b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (min-width: 560px) and (max-width: 899px) {
+    .project:has(img) {
+      grid-template-columns: 260px 1fr;
+      align-items: center;
+    }
+  }
+  @media (min-width: 900px) {
+    .projects {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>

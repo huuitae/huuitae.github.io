@@ -42,10 +42,32 @@ export const about = {
   subtitle: 'huui의 개발 기록',
   intro:
     'React와 Next.js로 화면을 만들면서 맡은 기능을 어떻게 구현했는지, 어디서 막혔고 어떻게 해결했는지 기록합니다. 동작하는 코드에서 끝내지 않고, 왜 그렇게 되는지와 더 나은 방법은 없는지도 함께 찾아봅니다.',
+  /** image는 src/assets/projects에 넣은 그림의 파일 이름이에요. 16:9 비율이 잘 맞고, 빼면 글만 나와요. */
   projects: [
-    { name: 'Rolling', note: '기초 프로젝트, JavaScript', url: 'https://github.com/huuitae/Rolling' },
-    { name: 'WHYNE', note: '중급 프로젝트, TypeScript', url: 'https://github.com/Part-3-2/WHYNE' },
-    { name: 'coworkers', note: '심화 프로젝트, TypeScript', url: 'https://github.com/Part-4-1/coworkers' },
+    {
+      name: 'Rolling',
+      image: 'rolling.webp',
+      summary: '온라인 롤링 페이퍼를 만들고 공유하는 서비스',
+      role: '이모지 반응, 카카오톡·URL 공유',
+      note: '기초 프로젝트, JavaScript',
+      url: 'https://github.com/huuitae/Rolling',
+    },
+    {
+      name: 'WHYNE',
+      image: 'whyne.webp',
+      summary: '와인 리뷰를 보고 고를 수 있는 와인 리뷰 플랫폼',
+      role: '로그인·회원가입, 와인 등록·수정, 라우트 가드',
+      note: '중급 프로젝트, TypeScript',
+      url: 'https://github.com/Part-3-2/WHYNE',
+    },
+    {
+      name: 'coworkers',
+      image: 'coworkers.webp',
+      summary: '그룹의 할 일을 함께 관리하는 협업용 To-do 서비스',
+      role: '팀장, 할 일 목록·상세, 마이 히스토리',
+      note: '심화 프로젝트, TypeScript',
+      url: 'https://github.com/Part-4-1/coworkers',
+    },
   ],
   links: [{ name: 'GitHub', note: 'huuitae', url: 'https://github.com/huuitae' }],
 };
