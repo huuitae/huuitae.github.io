@@ -131,6 +131,12 @@ mark {
 }
 
 /* 글 목록과 소개에 쓰는 한 줄 */
+/* 글 제목의 마지막 낱말만 다음 줄로 떨어지지 않게 줄 길이를 고르게 나눠요 */
+h1,
+.row b {
+  text-wrap: balance;
+}
+
 .row {
   display: block;
   padding: 19px 0;

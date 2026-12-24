@@ -103,6 +103,12 @@ const Logo = size === 'home' ? 'h1' : 'div';
     line-height: 1.6;
     letter-spacing: -0.045em;
   }
+  /* 눈 덮인 산이나 얼음 위에서도 읽히게 글자 둘레를 배경과 비슷한 색으로 번지게 해요 */
+  .logo,
+  .intro {
+    --halo: light-dark(rgb(255 255 255 / 0.75), rgb(14 22 48 / 0.9));
+    text-shadow: 0 0 2px var(--halo), 0 0 6px var(--halo), 0 0 12px var(--halo);
+  }
   .logo a {
     text-decoration: none;
   }
@@ -113,9 +119,6 @@ const Logo = size === 'home' ? 'h1' : 'div';
     font-size: 14px;
     font-weight: 600;
     line-height: 1.5;
-    /* 눈 덮인 산이나 돛 위에서도 읽히게 글자 둘레를 배경과 비슷한 색으로 번지게 해요 */
-    --halo: light-dark(rgb(255 255 255 / 0.75), rgb(14 22 48 / 0.9));
-    text-shadow: 0 0 2px var(--halo), 0 0 6px var(--halo), 0 0 12px var(--halo);
   }
 
   .theme-button {
