@@ -20,14 +20,14 @@ const tags = countTags(posts);
           <p class="subtitle">{lastPostNote(posts)}</p>
         </Glass>
       </div>
-      <label class="search">
+      <label class="search pane">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
         <input type="search" aria-label="글 검색" placeholder="제목이나 내용으로 찾기" data-search={href('search.json')} />
       </label>
       <div class="tags" role="group" aria-label="태그">
-        <button type="button" data-tag="" aria-pressed="true">전체 {posts.length}</button>
+        <button class="pane" type="button" data-tag="" aria-pressed="true">전체 {posts.length}</button>
         {tags.map(([tag, count]) => (
-          <button type="button" data-tag={tag} aria-pressed="false">{tag} {count}</button>
+          <button class="pane" type="button" data-tag={tag} aria-pressed="false">{tag} {count}</button>
         ))}
       </div>
       <div class="two-columns" data-post-list>{posts.map((post) => <PostRow post={post} />)}</div>
@@ -49,7 +49,6 @@ const tags = countTags(posts);
     height: 50px;
     padding: 0 18px;
     border-radius: 25px;
-    background: var(--soft);
   }
   .search:focus-within {
     outline: 3px solid #2f7bff;
@@ -81,24 +80,21 @@ const tags = countTags(posts);
   }
   .tags {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     overflow-x: auto;
-    margin: 14px -20px 6px;
-    padding: 2px 20px;
+    margin: 10px -20px 0;
+    padding: 4px 20px 14px; /* 아래쪽은 그림자가 잘리지 않을 만큼 */
   }
   .tags button {
     flex: none;
     min-height: 44px;
     padding: 0 14px;
-    border: 0;
     border-radius: 22px;
-    background: none;
     color: var(--sub);
     font-size: 15px;
     font-weight: 600;
   }
   .tags button[aria-pressed='true'] {
-    background: var(--ink);
     color: var(--bg);
   }
   .empty {
@@ -107,8 +103,8 @@ const tags = countTags(posts);
   }
   @media (min-width: 700px) {
     .tags {
-      margin-inline: 0;
-      padding-inline: 2px;
+      margin-inline: -6px;
+      padding-inline: 6px;
     }
   }
 </style>
