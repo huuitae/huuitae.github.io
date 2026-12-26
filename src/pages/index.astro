@@ -40,9 +40,9 @@ const today = new Date().toISOString().slice(0, 10);
             </div>
           )}
           {home.memos.length > 0 && (
-            <div class="item">
-              <span class="label">한 줄 메모</span>
-              <p class="line" data-memos={JSON.stringify(home.memos)}>{home.memos[0]}</p>
+            <div class="item" data-memos={JSON.stringify(home.memos)}>
+              <p class="line quote">{home.memos[0].text}</p>
+              <p>{home.memos[0].by}</p>
             </div>
           )}
           {home.now && (
@@ -137,6 +137,9 @@ const today = new Date().toISOString().slice(0, 10);
     font-size: 16px;
     font-weight: 600;
     text-wrap: balance;
+  }
+  .item .quote {
+    font-style: italic;
   }
   .item a:hover h2 {
     text-decoration: underline;
